@@ -1,0 +1,2534 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TSO Stack Inspector 1.1.0\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/tsosi-admin-assets.php:107 includes/tsosi-admin.php:294
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: includes/tsosi-admin-assets.php:108 includes/tsosi-admin.php:295
+msgid "Block"
+msgstr "Bloque"
+
+#: includes/tsosi-admin-assets.php:114
+msgid "Scanning…"
+msgstr "Escaneando…"
+
+#: includes/tsosi-admin-assets.php:115
+msgid "Using cached site index (content unchanged)."
+msgstr "Usando índice en caché (contenido sin cambios)."
+
+#: includes/tsosi-admin-assets.php:116
+msgid "Scan failed."
+msgstr "Error en el escaneo."
+
+#: includes/tsosi-admin-assets.php:117
+msgid "No usage found."
+msgstr "No se encontró uso."
+
+#: includes/tsosi-admin-assets.php:118 includes/tsosi-admin-features.php:416
+#: includes/tsosi-admin.php:340 includes/tsosi-admin.php:426
+#: includes/tsosi-admin.php:485
+msgid "Start scan"
+msgstr "Iniciar escaneo"
+
+#: includes/tsosi-admin-assets.php:119
+msgid "Progress"
+msgstr "Progreso"
+
+#. translators: 1: number of items scanned, 2: number of signatures searched,
+#. 3: number of matches.
+#: includes/tsosi-admin-assets.php:121
+msgid "Scanned %1$s posts/widgets/options. Needles: %2$s. Matches: %3$s."
+msgstr ""
+"Escaneados %1$s posts/widgets/opciones. Firmas: %2$s. Coincidencias: %3$s."
+
+#. translators: 1: number of items scanned, 2: number of signatures searched,
+#. 3: number of matches.
+#: includes/tsosi-admin-assets.php:122
+msgid ""
+"No shortcodes, blocks, or meta/option prefixes were detected for this "
+"plugin. Try the Shortcode or Block tab."
+msgstr ""
+"No se detectaron shortcodes, bloques ni prefijos meta/opción para este "
+"plugin. Prueba la pestaña Shortcode o Bloque."
+
+#. translators: 1: number of additional signatures not listed.
+#: includes/tsosi-admin-assets.php:124
+msgid "+%1$s more (see \"Discovered signatures\" above)"
+msgstr "+%1$s más (ver \"Firmas detectadas\" arriba)"
+
+#. translators: 1: number of additional signatures not listed.
+#: includes/tsosi-admin-assets.php:125 includes/tsosi-admin-features.php:543
+#: includes/tsosi-admin-features.php:581 includes/tsosi-admin.php:177
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+#. translators: 1: number of additional signatures not listed.
+#: includes/tsosi-admin-assets.php:126 includes/tsosi-admin.php:178
+msgid "Print / PDF"
+msgstr "Imprimir / PDF"
+
+#: includes/tsosi-admin-assets.php:127
+msgid "Allow pop-ups for this site to open the print report."
+msgstr "Permite las ventanas emergentes de este sitio para abrir el informe."
+
+#: includes/tsosi-admin-assets.php:128
+msgid "Could not refresh signatures."
+msgstr "No se pudieron actualizar las firmas."
+
+#: includes/tsosi-admin-assets.php:129
+msgid "Stack Inspector report"
+msgstr "Informe Stack Inspector"
+
+#: includes/tsosi-admin-assets.php:130
+msgid "Edit"
+msgstr "Editar"
+
+#. translators: 1: number of rows shown, 2: total number of rows.
+#: includes/tsosi-admin-assets.php:132
+msgid "Showing %1$s of %2$s"
+msgstr "Mostrando %1$s de %2$s"
+
+#. translators: 1: number of rows shown, 2: total number of rows.
+#: includes/tsosi-admin-assets.php:133 includes/tsosi-admin-features.php:722
+msgid "Scan cancelled."
+msgstr "Escaneo cancelado."
+
+#. translators: 1: number of rows shown, 2: total number of rows.
+#: includes/tsosi-admin-assets.php:134
+msgid "Background scan"
+msgstr "Escaneo en segundo plano"
+
+#. translators: %s: plugin name.
+#: includes/tsosi-admin-assets.php:135 includes/tsosi-admin-assets.php:147
+#: includes/tsosi-admin-features.php:400 includes/tsosi-admin.php:349
+#: includes/tsosi-admin.php:519
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+#: includes/tsosi-admin-assets.php:136 includes/tsosi-admin-assets.php:148
+#: includes/tsosi-admin-features.php:401 includes/tsosi-admin.php:350
+#: includes/tsosi-admin.php:520
+msgid "Blocks"
+msgstr "Bloques"
+
+#: includes/tsosi-admin-assets.php:137 includes/tsosi-admin-assets.php:149
+#: includes/tsosi-admin-features.php:402 includes/tsosi-admin.php:351
+#: includes/tsosi-admin.php:521
+msgid "Meta prefixes"
+msgstr "Prefijos meta"
+
+#: includes/tsosi-admin-assets.php:138 includes/tsosi-admin-assets.php:150
+#: includes/tsosi-admin-features.php:408 includes/tsosi-admin.php:352
+#: includes/tsosi-admin.php:522
+msgid "Option prefixes"
+msgstr "Prefijos de opciones"
+
+#: includes/tsosi-admin-assets.php:139
+msgid "Delete this scan from history?"
+msgstr "¿Borrar este escaneo del historial?"
+
+#: includes/tsosi-admin-assets.php:140
+msgid "Clear all scan history? This cannot be undone."
+msgstr "¿Vaciar todo el historial de escaneos? No se puede deshacer."
+
+#: includes/tsosi-admin-assets.php:141
+msgid "Shared"
+msgstr "Compartidos"
+
+#. translators: %s: plugin name.
+#: includes/tsosi-admin-assets.php:143 includes/tsosi-admin-assets.php:145
+msgid "Only in %s"
+msgstr "Solo en %s"
+
+#. translators: %s: plugin name.
+#. translators: 1: number of posts updated, 2: number skipped, 3: number of
+#. errors.
+#: includes/tsosi-admin-assets.php:146 includes/tsosi-admin-assets.php:187
+#: includes/tsosi-admin-assets.php:208 includes/tsosi-admin-features.php:469
+#: includes/tsosi-admin.php:198 includes/tsosi-reports.php:20
+#: includes/tsosi-reports.php:34
+msgid "Type"
+msgstr "Tipo"
+
+#: includes/tsosi-admin-assets.php:151
+msgid "Safe"
+msgstr "Seguro"
+
+#: includes/tsosi-admin-assets.php:152
+msgid "Review"
+msgstr "Revisar"
+
+#: includes/tsosi-admin-assets.php:153 includes/tsosi-admin-assets.php:167
+#: includes/tsosi-reports.php:53
+msgid "Risk"
+msgstr "Riesgo"
+
+#: includes/tsosi-admin-assets.php:154
+msgid "Not checked"
+msgstr "Sin comprobar"
+
+#: includes/tsosi-admin-assets.php:155 includes/tsosi-reports.php:55
+msgid "Confidence"
+msgstr "Confianza"
+
+#: includes/tsosi-admin-assets.php:156
+msgid "High"
+msgstr "Alta"
+
+#: includes/tsosi-admin-assets.php:157
+msgid "Medium"
+msgstr "Media"
+
+#: includes/tsosi-admin-assets.php:158
+msgid "Low"
+msgstr "Baja"
+
+#: includes/tsosi-admin-assets.php:159
+msgid "Indirect hint"
+msgstr "Indicio indirecto"
+
+#: includes/tsosi-admin-assets.php:160
+msgid "Not verified"
+msgstr "Sin verificar"
+
+#: includes/tsosi-admin-assets.php:161
+msgid "Auditing inactive plugins…"
+msgstr "Auditando plugins inactivos…"
+
+#: includes/tsosi-admin-assets.php:162
+msgid "Audit complete."
+msgstr "Auditoría completada."
+
+#: includes/tsosi-admin-assets.php:163
+msgid "No inactive plugins found."
+msgstr "No hay plugins inactivos."
+
+#: includes/tsosi-admin-assets.php:164
+msgid ""
+"(Only the first 60 inactive plugins were audited; some were not checked.)"
+msgstr ""
+"(Solo se han auditado los primeros 60 plugins inactivos; algunos no se han "
+"comprobado.)"
+
+#: includes/tsosi-admin-assets.php:165 includes/tsosi-admin.php:330
+#: includes/tsosi-admin.php:348 includes/tsosi-admin.php:517
+#: includes/tsosi-plugin-usage.php:2374 includes/tsosi-reports.php:48
+msgid "Plugin"
+msgstr "Plugin"
+
+#: includes/tsosi-admin-assets.php:166 includes/tsosi-admin-features.php:686
+#: includes/tsosi-reports.php:36 includes/tsosi-reports.php:50
+msgid "Matches"
+msgstr "Coincidencias"
+
+#: includes/tsosi-admin-assets.php:168 includes/tsosi-admin.php:201
+msgid "Action"
+msgstr "Acción"
+
+#: includes/tsosi-admin-assets.php:169
+msgid "Open scan"
+msgstr "Abrir escaneo"
+
+#: includes/tsosi-admin-assets.php:170 includes/tsosi-admin.php:181
+msgid "Clean leftovers in Options Cleaner"
+msgstr "Limpiar restos en Options Cleaner"
+
+#: includes/tsosi-admin-assets.php:171
+msgid "Details"
+msgstr "Detalles"
+
+#: includes/tsosi-admin-assets.php:172
+msgid ""
+"Options Cleaner is for after uninstalling: deactivate and uninstall the "
+"plugin first, then clean its leftovers."
+msgstr ""
+"Options Cleaner es para después de desinstalar: desactiva y desinstala "
+"primero el plugin y luego limpia sus restos."
+
+#: includes/tsosi-admin-assets.php:173 includes/tsosi-admin.php:190
+msgid ""
+"Install/activate TSO Options & Tables Cleaner to remove leftover options and"
+" tables after uninstall."
+msgstr ""
+"Instala/activa TSO Options & Tables Cleaner para borrar opciones y tablas "
+"sobrantes tras desinstalar."
+
+#: includes/tsosi-admin-assets.php:174
+msgid "Show content matches only"
+msgstr "Mostrar solo coincidencias de contenido"
+
+#: includes/tsosi-admin-assets.php:175
+msgid "Show data matches only"
+msgstr "Mostrar solo coincidencias de datos"
+
+#: includes/tsosi-admin-assets.php:176
+msgid "Previewing…"
+msgstr "Previsualizando…"
+
+#. translators: %d: number of posts.
+#: includes/tsosi-admin-assets.php:178
+msgid "%d post(s) would change."
+msgstr "%d entrada(s) cambiarían."
+
+#. translators: %d: number of posts.
+#: includes/tsosi-admin-assets.php:179
+msgid "(List capped; refine your search if needed.)"
+msgstr "(Lista limitada; afina la búsqueda si hace falta.)"
+
+#. translators: %d: number of posts.
+#: includes/tsosi-admin-assets.php:180
+msgid "No matching content found."
+msgstr "No se encontró contenido coincidente."
+
+#: includes/tsosi-admin-assets.php:181
+msgid ""
+"Apply replacement to the listed posts? Keep a backup. This edits post "
+"content permanently."
+msgstr ""
+"¿Aplicar la sustitución a las entradas listadas? Haz una copia de seguridad."
+" Edita el contenido de forma permanente."
+
+#: includes/tsosi-admin-assets.php:182
+msgid "Applying…"
+msgstr "Aplicando…"
+
+#: includes/tsosi-admin-assets.php:183
+msgid "Replacement finished."
+msgstr "Sustitución terminada."
+
+#. translators: 1: number of posts updated, 2: number skipped, 3: number of
+#. errors.
+#: includes/tsosi-admin-assets.php:185
+msgid "Updated %1$s (skipped %2$s, errors %3$s). Continuing…"
+msgstr "Actualizadas %1$s (omitidas %2$s, errores %3$s). Continuando…"
+
+#. translators: 1: number of posts updated, 2: number skipped, 3: number of
+#. errors.
+#: includes/tsosi-admin-assets.php:186
+msgid "Title"
+msgstr "Título"
+
+#: includes/tsosi-admin-assets.php:188
+msgid "Backup saved for undo."
+msgstr "Copia guardada para deshacer."
+
+#. translators: %d: number of posts updated.
+#: includes/tsosi-admin-assets.php:190
+msgid "Updated %d."
+msgstr "Actualizadas %d."
+
+#. translators: %d: number of posts updated.
+#: includes/tsosi-admin-assets.php:191
+msgid "Restore previous content from this backup?"
+msgstr "¿Restaurar el contenido anterior desde esta copia?"
+
+#. translators: %d: number of posts restored.
+#: includes/tsosi-admin-assets.php:193
+msgid "Restored %d post(s)."
+msgstr "Restauradas %d entrada(s)."
+
+#. translators: %d: number of posts restored.
+#: includes/tsosi-admin-assets.php:194
+msgid "Searching for orphans…"
+msgstr "Buscando huérfanos…"
+
+#. translators: 1: number of orphan shortcodes, 2: number of orphan blocks.
+#: includes/tsosi-admin-assets.php:196
+msgid "Found %1$s orphan shortcodes, %2$s orphan blocks."
+msgstr "Encontrados %1$s shortcodes huérfanos, %2$s bloques huérfanos."
+
+#. translators: 1: number of orphan shortcodes, 2: number of orphan blocks.
+#: includes/tsosi-admin-assets.php:197
+msgid "Orphan shortcodes"
+msgstr "Shortcodes huérfanos"
+
+#. translators: 1: number of orphan shortcodes, 2: number of orphan blocks.
+#: includes/tsosi-admin-assets.php:198
+msgid "Orphan blocks"
+msgstr "Bloques huérfanos"
+
+#: includes/tsosi-admin-assets.php:199 includes/tsosi-reports.php:37
+msgid "Samples"
+msgstr "Ejemplos"
+
+#: includes/tsosi-admin-assets.php:200
+msgid "Pick two different history entries."
+msgstr "Elige dos entradas distintas del historial."
+
+#: includes/tsosi-admin-assets.php:201
+msgid "Added in A (not in B)"
+msgstr "Añadidos en A (no en B)"
+
+#: includes/tsosi-admin-assets.php:202
+msgid "Removed (in B, not in A)"
+msgstr "Eliminados (en B, no en A)"
+
+#. translators: 1: total number of rows.
+#: includes/tsosi-admin-assets.php:204
+msgid "(Showing the first 100 of %1$s.)"
+msgstr "(Mostrando los primeros 100 de %1$s.)"
+
+#. translators: 1: total number of rows.
+#: includes/tsosi-admin-assets.php:205
+msgid "New matches in scan A"
+msgstr "Nuevas coincidencias en el escaneo A"
+
+#. translators: 1: total number of rows.
+#: includes/tsosi-admin-assets.php:206
+msgid "Matches only in scan B"
+msgstr "Coincidencias solo en el escaneo B"
+
+#: includes/tsosi-admin-assets.php:207 includes/tsosi-admin.php:197
+#: includes/tsosi-reports.php:19
+msgid "Location"
+msgstr "Ubicación"
+
+#: includes/tsosi-admin-assets.php:209 includes/tsosi-admin.php:199
+#: includes/tsosi-reports.php:21
+msgid "Match"
+msgstr "Coincidencia"
+
+#: includes/tsosi-admin-assets.php:210
+msgid "Copy"
+msgstr "Copiar"
+
+#: includes/tsosi-admin-assets.php:211
+msgid "Copied"
+msgstr "Copiado"
+
+#: includes/tsosi-admin-assets.php:212
+msgctxt "Button label on a shortcode or block entry"
+msgid "Replace"
+msgstr "Sustituir"
+
+#. translators: %s: progress number; the final % is a literal percent sign.
+#: includes/tsosi-admin-assets.php:214
+msgid "Preparing site index… %s%"
+msgstr "Preparando índice… %s%"
+
+#. translators: %s: progress number; the final % is a literal percent sign.
+#: includes/tsosi-admin-assets.php:216
+msgid "Preparing plugin signatures… %s%"
+msgstr "Preparando las firmas de plugins… %s%"
+
+#. translators: %s: progress number; the final % is a literal percent sign.
+#: includes/tsosi-admin-assets.php:217
+msgid "Plugin signatures are ready. Reload the page to see them in the lists."
+msgstr ""
+"Las firmas de plugins están listas. Recarga la página para verlas en las "
+"listas."
+
+#. translators: %s: progress number; the final % is a literal percent sign.
+#: includes/tsosi-admin-assets.php:218
+msgid "Could not prepare plugin signatures. Try \"Refresh signatures\"."
+msgstr ""
+"No se pudieron preparar las firmas de plugins. Prueba \"Actualizar firmas\"."
+
+#: includes/tsosi-admin-assets.php:219 includes/tsosi-admin-features.php:106
+msgid "Site index cached"
+msgstr "Índice del sitio en caché"
+
+#: includes/tsosi-admin-assets.php:221
+msgid "Before you uninstall"
+msgstr "Antes de desinstalar"
+
+#: includes/tsosi-admin-assets.php:222
+msgid "Replace or remove remaining shortcodes and blocks in content."
+msgstr ""
+"Sustituye o elimina los shortcodes y bloques que queden en el contenido."
+
+#: includes/tsosi-admin-assets.php:223
+msgid "Check widgets, menus, and reusable blocks."
+msgstr "Revisa widgets, menús y bloques reutilizables."
+
+#: includes/tsosi-admin-assets.php:224
+msgid "Deactivate the plugin and smoke-test the front end."
+msgstr "Desactiva el plugin y prueba el sitio."
+
+#: includes/tsosi-admin-assets.php:225
+msgid "Uninstall only after the site still looks correct."
+msgstr "Desinstala solo cuando el sitio siga viéndose bien."
+
+#: includes/tsosi-admin-assets.php:274 includes/tsosi-admin.php:271
+msgid "Day mode"
+msgstr "Modo día"
+
+#: includes/tsosi-admin-assets.php:275 includes/tsosi-admin.php:272
+msgid "Night mode"
+msgstr "Modo noche"
+
+#: includes/tsosi-admin-assets.php:276 includes/tsosi-admin.php:270
+msgid "Auto mode"
+msgstr "Modo auto"
+
+#: includes/tsosi-admin-assets.php:277
+msgid "Follows sunrise and sunset"
+msgstr "Sigue la salida y la puesta de sol"
+
+#: includes/tsosi-admin-features.php:78
+msgid ""
+"Signatures are patterns read from each plugin's PHP files: shortcode tags, "
+"Gutenberg block names, and common meta/option prefixes. They are cached for "
+"24 hours. Refresh after installing or updating plugins so scans use up-to-"
+"date needles."
+msgstr ""
+"Las firmas son patrones leídos del PHP de cada plugin: shortcodes, bloques "
+"Gutenberg y prefijos meta/opción habituales. Se guardan en caché 24 h. "
+"Actualiza tras instalar o actualizar plugins para escanear con datos "
+"recientes."
+
+#. translators: %s: human time diff
+#: includes/tsosi-admin-features.php:113
+msgid "%s ago"
+msgstr "hace %s"
+
+#: includes/tsosi-admin-features.php:122
+msgid "Preparing site index in the background…"
+msgstr "Preparando el índice del sitio en segundo plano…"
+
+#: includes/tsosi-admin-features.php:127
+msgid "Rebuild index"
+msgstr "Reconstruir índice"
+
+#: includes/tsosi-admin-features.php:131
+msgid ""
+"The index is a local copy of posts, widgets, menus, and options. It is built"
+" in the background when you open this page (or when you scan), then reused "
+"until content changes. Rebuild forces a fresh read — useful after bulk "
+"imports or if results look outdated."
+msgstr ""
+"El índice es una copia local de entradas, widgets, menús y opciones. Se crea"
+" en segundo plano al abrir esta página (o al escanear), y se reutiliza hasta"
+" que cambie el contenido. Reconstruir obliga a leerlo de nuevo — útil tras "
+"importaciones masivas o si los resultados parecen antiguos."
+
+#: includes/tsosi-admin-features.php:189
+msgid "Unknown tab."
+msgstr "Pestaña desconocida."
+
+#: includes/tsosi-admin-features.php:197
+msgid "Plugin signatures are not ready."
+msgstr "Las firmas de los plugins aún no están listas."
+
+#: includes/tsosi-admin-features.php:226
+msgid "Scan settings"
+msgstr "Ajustes de escaneo"
+
+#: includes/tsosi-admin-features.php:228
+msgid ""
+"Choose what content Stack Inspector reads when you run a scan. Only checked "
+"items are searched for shortcodes, blocks, and matching meta/option "
+"prefixes."
+msgstr ""
+"Elige qué contenido lee Stack Inspector al escanear. Solo se buscan "
+"shortcodes, bloques y prefijos meta/opción en los elementos marcados."
+
+#: includes/tsosi-admin-features.php:232
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+#: includes/tsosi-admin-features.php:240
+msgid "Post statuses"
+msgstr "Estados de entrada"
+
+#: includes/tsosi-admin-features.php:242
+msgid ""
+"Which post statuses are included when scanning post content, templates, and "
+"post meta."
+msgstr ""
+"Qué estados de entrada se incluyen al escanear contenido, plantillas y meta "
+"de entradas."
+
+#: includes/tsosi-admin-features.php:245
+msgid "Published posts and pages visible on the site."
+msgstr "Entradas y páginas publicadas visibles en el sitio."
+
+#: includes/tsosi-admin-features.php:246
+msgid "Drafts not yet published."
+msgstr "Borradores aún no publicados."
+
+#: includes/tsosi-admin-features.php:247
+msgid "Posts waiting for review."
+msgstr "Entradas pendientes de revisión."
+
+#: includes/tsosi-admin-features.php:248
+msgid "Scheduled posts with a future date."
+msgstr "Entradas programadas con fecha futura."
+
+#: includes/tsosi-admin-features.php:249
+msgid "Private posts (admin-only visibility)."
+msgstr "Entradas privadas (solo visibles para administradores)."
+
+#: includes/tsosi-admin-features.php:250
+msgid ""
+"Content types that inherit their parent's status (e.g. attachments). Site "
+"Editor templates, template parts, navigation and reusable blocks are always "
+"scanned, whatever you check here."
+msgstr ""
+"Tipos de contenido que heredan el estado de su padre (p. ej. adjuntos). Las "
+"plantillas, partes de plantilla, navegación y bloques reutilizables del "
+"Editor del sitio se escanean siempre, marques lo que marques aquí."
+
+#: includes/tsosi-admin-features.php:266
+msgid "Reusable blocks (FSE)"
+msgstr "Bloques reutilizables (FSE)"
+
+#: includes/tsosi-admin-features.php:267
+msgid ""
+"Search wp_block posts and editor patterns that may embed shortcodes or "
+"blocks site-wide."
+msgstr ""
+"Busca entradas wp_block y patrones del editor que puedan contener shortcodes"
+" o bloques en todo el sitio."
+
+#: includes/tsosi-admin-features.php:270
+msgid "Widgets and autoload options"
+msgstr "Widgets y opciones autoload"
+
+#: includes/tsosi-admin-features.php:271
+msgid ""
+"Search widget settings and small autoloaded wp_options rows (serialized text"
+" where shortcodes/blocks may hide)."
+msgstr ""
+"Busca ajustes de widgets y filas autoload de wp_options (texto serializado "
+"donde pueden ocultarse shortcodes/bloques)."
+
+#: includes/tsosi-admin-features.php:274
+msgid "Navigation menus"
+msgstr "Menús de navegación"
+
+#: includes/tsosi-admin-features.php:275
+msgid "Search menu item titles and descriptions in every registered nav menu."
+msgstr ""
+"Busca títulos y descripciones de ítems en cada menú de navegación "
+"registrado."
+
+#: includes/tsosi-admin-features.php:278
+msgid "Non-autoload wp_options (by prefix)"
+msgstr "wp_options sin autoload (por prefijo)"
+
+#: includes/tsosi-admin-features.php:279
+msgid ""
+"When scanning by plugin, also match large option rows whose names start with"
+" the plugin prefix (not loaded on every page load)."
+msgstr ""
+"Al escanear por plugin, también busca opciones grandes cuyo nombre empiece "
+"por el prefijo del plugin (no se cargan en cada visita)."
+
+#: includes/tsosi-admin-features.php:282
+msgid "User meta (by prefix)"
+msgstr "Meta de usuario (por prefijo)"
+
+#: includes/tsosi-admin-features.php:283
+msgid ""
+"Find usermeta keys starting with the plugin/theme prefix (membership, custom"
+" profile fields, etc.)."
+msgstr ""
+"Encuentra claves usermeta que empiecen por el prefijo del plugin/tema "
+"(membership, campos de perfil, etc.)."
+
+#: includes/tsosi-admin-features.php:286
+msgid "Term meta (by prefix)"
+msgstr "Meta de término (por prefijo)"
+
+#: includes/tsosi-admin-features.php:287
+msgid ""
+"Find termmeta keys on categories, tags, and other taxonomies matching the "
+"prefix."
+msgstr ""
+"Encuentra claves termmeta en categorías, etiquetas y otras taxonomías que "
+"coincidan con el prefijo."
+
+#: includes/tsosi-admin-features.php:290
+msgid "Comment meta (by prefix)"
+msgstr "Meta de comentario (por prefijo)"
+
+#: includes/tsosi-admin-features.php:291
+msgid "Find commentmeta keys left by plugins on comments/reviews."
+msgstr ""
+"Encuentra claves commentmeta dejadas por plugins en comentarios/reseñas."
+
+#: includes/tsosi-admin-features.php:294
+msgid "Theme mods (Customizer)"
+msgstr "Ajustes del tema (Personalizador)"
+
+#: includes/tsosi-admin-features.php:295
+msgid ""
+"Search Customizer values saved as theme_mods (widgets in customizer, embeds "
+"in theme settings). A \"Theme\" scan always checks that theme's own "
+"theme_mods regardless of this setting."
+msgstr ""
+"Busca valores del Personalizador guardados como theme_mods (widgets en "
+"personalizador, incrustaciones en ajustes del tema). Un escaneo de \"Tema\" "
+"siempre revisa los theme_mods de ese tema, sin importar este ajuste."
+
+#: includes/tsosi-admin-features.php:298
+msgid "Include in scan"
+msgstr "Incluir en el escaneo"
+
+#: includes/tsosi-admin-features.php:308 includes/tsosi-admin-features.php:621
+msgid "Scan history"
+msgstr "Historial de escaneos"
+
+#: includes/tsosi-admin-features.php:310
+msgid "Maximum saved scans"
+msgstr "Máximo de escaneos guardados"
+
+#. translators: %d: hard maximum
+#: includes/tsosi-admin-features.php:315
+msgid ""
+"When the limit is reached, the oldest entries (and their files) are deleted "
+"automatically. Range: 1–%d. Default: 20."
+msgstr ""
+"Al alcanzar el límite, se borran automáticamente las entradas más antiguas "
+"(y sus archivos). Rango: 1–%d. Por defecto: 20."
+
+#: includes/tsosi-admin-features.php:322
+msgid "Ignore list"
+msgstr "Lista de ignorados"
+
+#: includes/tsosi-admin-features.php:324
+msgid "Hide these matches"
+msgstr "Ocultar estas coincidencias"
+
+#: includes/tsosi-admin-features.php:329
+msgid ""
+"One shortcode tag, block name, or meta/option key per line. Matching scan "
+"rows, orphans, and inactive-plugin traces are hidden. Prefixes match from "
+"the start (e.g. _tsotab hides _tsotab_view_count). Everything after a # is a"
+" comment (a whole line or the end of a line)."
+msgstr ""
+"Un shortcode, nombre de bloque o clave meta/opción por línea. Se ocultan "
+"coincidencias del escaneo, huérfanos y rastros de plugins inactivos. Los "
+"prefijos coinciden desde el inicio (p. ej. _tsotab oculta "
+"_tsotab_view_count). Todo lo que va después de # es un comentario (una línea"
+" entera o el final de una línea)."
+
+#: includes/tsosi-admin-features.php:337
+msgid "Save settings"
+msgstr "Guardar ajustes"
+
+#: includes/tsosi-admin-features.php:367
+msgid "Theme scan"
+msgstr "Escaneo de tema"
+
+#: includes/tsosi-admin-features.php:369
+msgid ""
+"Search the whole site for shortcodes, blocks, and meta/option prefixes "
+"associated with a theme. The active theme is selected by default; you can "
+"also pick an inactive (installed) theme — for example before switching back "
+"to a child theme or removing an old one."
+msgstr ""
+"Busca en todo el sitio shortcodes, bloques y prefijos meta/opción de un "
+"tema. Por defecto está el tema activo; también puedes elegir un tema "
+"instalado pero inactivo — por ejemplo antes de volver a un tema hijo o "
+"eliminar uno antiguo."
+
+#: includes/tsosi-admin-features.php:373 includes/tsosi-admin.php:298
+#: includes/tsosi-plugin-usage.php:2343
+msgid "Theme"
+msgstr "Tema"
+
+#: includes/tsosi-admin-features.php:383
+msgid "active"
+msgstr "activo"
+
+#: includes/tsosi-admin-features.php:385 includes/tsosi-admin.php:336
+#: includes/tsosi-plugin-usage.php:591
+msgid "inactive"
+msgstr "inactivo"
+
+#: includes/tsosi-admin-features.php:393
+msgid ""
+"Signatures detected in the selected theme's files (used as scan needles):"
+msgstr ""
+"Firmas detectadas en los archivos del tema seleccionado (usadas como agujas "
+"de escaneo):"
+
+#: includes/tsosi-admin-features.php:411
+msgid ""
+"The preview below updates when you pick another theme. The scan searches the"
+" whole site for the selected theme's signatures."
+msgstr ""
+"La vista previa se actualiza al elegir otro tema. El escaneo busca en todo "
+"el sitio las firmas del tema seleccionado."
+
+#: includes/tsosi-admin-features.php:428
+msgid "Compare plugins"
+msgstr "Comparar plugins"
+
+#: includes/tsosi-admin-features.php:430
+msgid ""
+"Compares the signatures of two plugins side by side and shows which "
+"shortcodes, blocks, and prefixes they share. Useful before migrations (e.g. "
+"Contact Form 7 → another form plugin), when two plugins overlap, or to see "
+"if uninstalling one would break content that still depends on shared tags."
+msgstr ""
+"Compara las firmas de dos plugins y muestra qué shortcodes, bloques y "
+"prefijos comparten. Útil antes de migraciones (p. ej. Contact Form 7 → otro "
+"plugin de formularios), cuando dos plugins se solapan, o para ver si "
+"desinstalar uno rompería contenido que aún usa etiquetas comunes."
+
+#: includes/tsosi-admin-features.php:433
+msgid "Plugin A"
+msgstr "Plugin A"
+
+#: includes/tsosi-admin-features.php:439
+msgid "Plugin B"
+msgstr "Plugin B"
+
+#: includes/tsosi-admin-features.php:446 includes/tsosi-admin-features.php:676
+#: includes/tsosi-admin.php:299
+msgid "Compare"
+msgstr "Comparar"
+
+#: includes/tsosi-admin-features.php:463
+msgid "Replace in content"
+msgstr "Sustituir en el contenido"
+
+#: includes/tsosi-admin-features.php:465
+msgid ""
+"Dry-run first: preview which posts/pages/templates would change. Then apply "
+"in small batches. Only edits post_content (not widgets or options). Always "
+"keep a backup."
+msgstr ""
+"Primero dry-run: previsualiza qué entradas/páginas/plantillas cambiarían. "
+"Luego aplica por lotes. Solo edita post_content (no widgets ni opciones). "
+"Haz siempre una copia de seguridad."
+
+#: includes/tsosi-admin-features.php:476
+msgid "Find"
+msgstr "Buscar"
+
+#: includes/tsosi-admin-features.php:481
+msgid "Replace with"
+msgstr "Sustituir por"
+
+#: includes/tsosi-admin-features.php:487
+msgid "Preview (dry-run)"
+msgstr "Vista previa (dry-run)"
+
+#: includes/tsosi-admin-features.php:490
+msgid "Apply to listed posts"
+msgstr "Aplicar a las entradas listadas"
+
+#: includes/tsosi-admin-features.php:497
+msgid "Recent replace backups (undo)"
+msgstr "Copias recientes (deshacer)"
+
+#: includes/tsosi-admin-features.php:499
+msgid ""
+"Each apply stores the previous post_content for ~48 hours under uploads. You"
+" can restore those posts with Undo."
+msgstr ""
+"Cada aplicación guarda el post_content anterior ~48 h en uploads. Puedes "
+"restaurar esas entradas con Deshacer."
+
+#: includes/tsosi-admin-features.php:502
+msgid "No replace backups yet."
+msgstr "Aún no hay copias de sustitución."
+
+#: includes/tsosi-admin-features.php:505 includes/tsosi-admin-features.php:684
+msgid "When"
+msgstr "Cuándo"
+
+#: includes/tsosi-admin-features.php:506
+msgid "Change"
+msgstr "Cambio"
+
+#: includes/tsosi-admin-features.php:507
+msgid "Posts"
+msgstr "Entradas"
+
+#: includes/tsosi-admin-features.php:520
+msgid "Undo"
+msgstr "Deshacer"
+
+#: includes/tsosi-admin-features.php:535
+msgid "Orphan shortcodes & blocks"
+msgstr "Shortcodes y bloques huérfanos"
+
+#: includes/tsosi-admin-features.php:537
+msgid ""
+"Looks for shortcodes and blocks still in editable content (posts, site "
+"templates, widgets, and navigation menus) that no currently active plugin "
+"registers. Useful after removing a plugin to see if any markup was left "
+"behind before you clean up or replace it. \"Replace\" is only offered when "
+"the tag also appears in a post/page/template -- Replace only edits post "
+"content, not widgets or menus."
+msgstr ""
+"Busca shortcodes y bloques que siguen en el contenido editable (entradas, "
+"plantillas del sitio, widgets y menús de navegación) pero que ningún plugin "
+"activo registra ahora. Útil tras quitar un plugin para comprobar si quedó "
+"markup antes de limpiar o sustituirlo. \"Sustituir\" solo aparece cuando la "
+"etiqueta también está en una entrada/página/plantilla -- Sustituir solo "
+"edita el contenido, no widgets ni menús."
+
+#: includes/tsosi-admin-features.php:540
+msgid "Find orphans"
+msgstr "Buscar huérfanos"
+
+#: includes/tsosi-admin-features.php:564
+msgid "Inactive plugins audit"
+msgstr "Auditoría de plugins inactivos"
+
+#: includes/tsosi-admin-features.php:566
+msgid ""
+"Quickly check which deactivated plugins still leave shortcodes, blocks, or "
+"meta/option traces in the site. Uses the cached site index (fast). Sorted by"
+" risk."
+msgstr ""
+"Revisa rápido qué plugins desactivados aún dejan shortcodes, bloques o "
+"rastros meta/opción. Usa el índice en caché (rápido). Ordenado por riesgo."
+
+#. translators: %d: inactive plugin count
+#: includes/tsosi-admin-features.php:572
+msgid "%d inactive plugin(s) installed."
+msgstr "%d plugin(s) inactivo(s) instalado(s)."
+
+#: includes/tsosi-admin-features.php:578
+msgid "Audit inactive plugins"
+msgstr "Auditar plugins inactivos"
+
+#. translators: %d: number of matches
+#: includes/tsosi-admin-features.php:605
+msgid "%d matches"
+msgstr "%d coincidencias"
+
+#. translators: %d: max history entries
+#: includes/tsosi-admin-features.php:625
+msgid ""
+"Recent completed scans (stored under uploads). Up to %d entries are kept; "
+"older ones are removed automatically. You can also delete entries here."
+msgstr ""
+"Escaneos completados recientes (en uploads). Se guardan hasta %d; los más "
+"antiguos se eliminan solos. También puedes borrar entradas aquí."
+
+#: includes/tsosi-admin-features.php:631
+msgid "No saved scans yet."
+msgstr "Aún no hay escaneos guardados."
+
+#: includes/tsosi-admin-features.php:635
+msgid "Clear all history"
+msgstr "Vaciar historial"
+
+#: includes/tsosi-admin-features.php:640
+msgid "Compare two scans"
+msgstr "Comparar dos escaneos"
+
+#: includes/tsosi-admin-features.php:642
+msgid ""
+"Pick a newer scan (A) and an older one (B) to see what changed — matches "
+"added or removed between the two runs."
+msgstr ""
+"Elige un escaneo más reciente (A) y uno más antiguo (B) para ver qué cambió "
+"— coincidencias añadidas o eliminadas entre ambos."
+
+#: includes/tsosi-admin-features.php:646
+msgid "Newer scan (A)"
+msgstr "Escaneo más reciente (A)"
+
+#: includes/tsosi-admin-features.php:661
+msgid "Older scan (B)"
+msgstr "Escaneo más antiguo (B)"
+
+#: includes/tsosi-admin-features.php:685
+msgid "Target"
+msgstr "Objetivo"
+
+#: includes/tsosi-admin-features.php:701
+msgid "View"
+msgstr "Ver"
+
+#: includes/tsosi-admin-features.php:704
+msgid "Delete"
+msgstr "Borrar"
+
+#: includes/tsosi-admin-features.php:806 includes/tsosi-admin.php:571
+msgid "Select a valid theme."
+msgstr "Selecciona un tema válido."
+
+#: includes/tsosi-admin-features.php:830
+msgid "Select two plugins."
+msgstr "Selecciona dos plugins."
+
+#: includes/tsosi-admin-features.php:846 includes/tsosi-admin-features.php:863
+msgid "History entry not found."
+msgstr "No se ha encontrado la entrada del historial."
+
+#: includes/tsosi-admin-features.php:869
+msgid "History entry deleted."
+msgstr "Entrada de historial borrada."
+
+#: includes/tsosi-admin-features.php:885
+msgid "All scan history cleared."
+msgstr "Historial de escaneos vaciado."
+
+#: includes/tsosi-admin.php:19 includes/tsosi-admin.php:20
+#: includes/tsosi-admin.php:119 includes/tsosi-multisite.php:23
+#: includes/tsosi-multisite.php:24 includes/tsosi-tso-plugins-menu.php
+msgid "TSO Stack Inspector"
+msgstr "TSO Stack Inspector"
+
+#: includes/tsosi-admin.php:120 includes/tsosi-support.php:76
+msgid ""
+"Find where plugin shortcodes, blocks, and metadata are used before you "
+"deactivate or uninstall."
+msgstr ""
+"Encuentra dónde se usan shortcodes, bloques y metadatos de plugins antes de "
+"desactivar o desinstalar."
+
+#: includes/tsosi-admin.php:134 includes/tsosi-tso-plugins-menu.php
+msgid "☕ Support this plugin"
+msgstr "☕ Apoya este plugin"
+
+#: includes/tsosi-admin.php:153
+msgid "Scan results"
+msgstr "Resultados del escaneo"
+
+#: includes/tsosi-admin.php:157
+msgid "Filter results"
+msgstr "Filtrar resultados"
+
+#: includes/tsosi-admin.php:158
+msgid "Filter results…"
+msgstr "Filtrar resultados…"
+
+#: includes/tsosi-admin.php:159
+msgid "All types"
+msgstr "Todos los tipos"
+
+#: includes/tsosi-admin.php:162
+msgid "Content or data"
+msgstr "Contenido o datos"
+
+#: includes/tsosi-admin.php:163
+msgid "All matches"
+msgstr "Todas las coincidencias"
+
+#: includes/tsosi-admin.php:164
+msgid "Content only (shortcode/block/active widget)"
+msgstr "Solo contenido (shortcode/bloque/widget activo)"
+
+#: includes/tsosi-admin.php:165
+msgid "Data only (meta/options/…)"
+msgstr "Solo datos (meta/opciones/…)"
+
+#: includes/tsosi-admin.php:168
+msgid "Group by location"
+msgstr "Agrupar por ubicación"
+
+#: includes/tsosi-admin.php:171
+msgid "Cancel scan"
+msgstr "Cancelar escaneo"
+
+#: includes/tsosi-admin.php:175
+msgid "Run in background (close tab OK)"
+msgstr "Ejecutar en segundo plano"
+
+#: includes/tsosi-admin.php:200 includes/tsosi-reports.php:22
+msgid "Context"
+msgstr "Contexto"
+
+#: includes/tsosi-admin.php:220
+msgid "Preparing plugin signatures…"
+msgstr "Preparando las firmas de plugins…"
+
+#: includes/tsosi-admin.php:245
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
+#: includes/tsosi-admin.php:248
+msgid "Automatic"
+msgstr "Automático"
+
+#: includes/tsosi-admin.php:293
+msgid "By plugin"
+msgstr "Por plugin"
+
+#: includes/tsosi-admin.php:296
+msgctxt "Tab name"
+msgid "Replace"
+msgstr "Sustituir"
+
+#: includes/tsosi-admin.php:297
+msgid "Orphans"
+msgstr "Huérfanos"
+
+#: includes/tsosi-admin.php:300 includes/tsosi-tso-plugins-menu.php
+msgctxt "Tab name (inactive plugins)"
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: includes/tsosi-admin.php:301
+msgid "Inventory"
+msgstr "Inventario"
+
+#: includes/tsosi-admin.php:302
+msgid "History"
+msgstr "Historial"
+
+#: includes/tsosi-admin.php:303
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/tsosi-admin.php:324
+msgid "Before uninstall"
+msgstr "Antes de desinstalar"
+
+#: includes/tsosi-admin.php:326
+msgid ""
+"Select a plugin to scan posts, reusable blocks, widgets, and menus for its "
+"shortcodes, blocks, and meta prefixes."
+msgstr ""
+"Selecciona un plugin para escanear entradas, bloques reutilizables, widgets "
+"y menús buscando sus shortcodes, bloques y prefijos meta."
+
+#: includes/tsosi-admin.php:332
+msgid "— Select —"
+msgstr "— Seleccionar —"
+
+#: includes/tsosi-admin.php:341 includes/tsosi-admin.php:510
+msgid "Refresh signatures"
+msgstr "Actualizar firmas"
+
+#: includes/tsosi-admin.php:346
+msgid "Discovered signatures (cached 24h)"
+msgstr "Firmas detectadas (caché 24h)"
+
+#: includes/tsosi-admin.php:384
+msgid "Shortcode finder"
+msgstr "Buscador de shortcodes"
+
+#: includes/tsosi-admin.php:387
+msgid ""
+"Use this when you want to know where a shortcode is still used before "
+"removing a plugin or editing content."
+msgstr ""
+"Úsalo cuando quieras saber dónde sigue usándose un shortcode antes de quitar"
+" un plugin o editar contenido."
+
+#: includes/tsosi-admin.php:390
+msgid ""
+"The dropdown lists real shortcodes registered on this site by active "
+"plugins, the theme, and WordPress core. A long list is normal: many plugins "
+"register internal or legacy shortcodes even if you never insert them "
+"manually."
+msgstr ""
+"El desplegable lista shortcodes reales registrados en este sitio por plugins"
+" activos, el tema y WordPress. Una lista larga es normal: muchos plugins "
+"registran shortcodes internos o heredados aunque no los insertes a mano."
+
+#: includes/tsosi-admin.php:393
+msgid ""
+"Pick one from the dropdown or type the tag without brackets. The scan checks"
+" posts, templates, widgets, menus, and wp_options."
+msgstr ""
+"Elige uno del desplegable o escribe la etiqueta sin corchetes. El escaneo "
+"revisa entradas, plantillas, widgets, menús y wp_options."
+
+#: includes/tsosi-admin.php:397
+msgid "Shortcode tag"
+msgstr "Etiqueta shortcode"
+
+#: includes/tsosi-admin.php:400
+msgid "— Select a shortcode —"
+msgstr "— Seleccionar shortcode —"
+
+#: includes/tsosi-admin.php:402
+msgid "Registered on this site"
+msgstr "Registrados en este sitio"
+
+#: includes/tsosi-admin.php:409
+msgid "Found in plugin code only (may be inactive)"
+msgstr "Solo en código de plugin (puede estar inactivo)"
+
+#: includes/tsosi-admin.php:423
+msgid ""
+"Registered shortcodes work right now. Code-only entries were detected in a "
+"plugin file but are not active until that plugin runs."
+msgstr ""
+"Los shortcodes registrados funcionan ahora mismo. Las entradas solo en "
+"código se detectaron en un plugin pero no están activas hasta que el plugin "
+"se ejecute."
+
+#: includes/tsosi-admin.php:443
+msgid "Block finder"
+msgstr "Buscador de bloques"
+
+#: includes/tsosi-admin.php:446
+msgid ""
+"Use this to find where a Gutenberg block is inserted before you deactivate a"
+" plugin or clean up the site."
+msgstr ""
+"Úsalo para localizar dónde está insertado un bloque de Gutenberg antes de "
+"desactivar un plugin o limpiar el sitio."
+
+#: includes/tsosi-admin.php:449
+msgid ""
+"The scan searches post content, FSE templates, reusable blocks, widget "
+"areas, menus, and serialized options."
+msgstr ""
+"El escaneo busca en el contenido de entradas, plantillas FSE, bloques "
+"reutilizables, widgets, menús y opciones serializadas."
+
+#: includes/tsosi-admin.php:452
+msgid ""
+"Pick a block from the dropdown (plugin blocks first) or type a block name "
+"manually. Format: namespace/block."
+msgstr ""
+"Elige un bloque del desplegable (primero los de plugins) o escribe uno "
+"manualmente. Formato: espacio/nombre."
+
+#: includes/tsosi-admin.php:456
+msgid "Block name"
+msgstr "Nombre del bloque"
+
+#: includes/tsosi-admin.php:459
+msgid "— Select a block —"
+msgstr "— Seleccionar bloque —"
+
+#: includes/tsosi-admin.php:461
+msgid "Discovered from plugins"
+msgstr "Detectados en plugins"
+
+#: includes/tsosi-admin.php:468
+msgid "All registered blocks"
+msgstr "Todos los bloques registrados"
+
+#: includes/tsosi-admin.php:482
+msgid "You can also type any block name if it is not listed."
+msgstr ""
+"También puedes escribir un nombre de bloque si no aparece en la lista."
+
+#: includes/tsosi-admin.php:497
+msgid "Registered shortcodes"
+msgstr "Shortcodes registrados"
+
+#: includes/tsosi-admin.php:500
+msgid ""
+"Shortcodes currently registered on this site (active plugins, theme, and "
+"WordPress core). Many are internal or legacy tags registered by plugins even"
+" if you never insert them in content. Use the Shortcode tab to find where "
+"each one is used."
+msgstr ""
+"Shortcodes registrados actualmente en este sitio (plugins activos, tema y "
+"WordPress). Muchos son etiquetas internas o heredadas aunque no las insertes"
+" en el contenido. Usa la pestaña Shortcode para ver dónde se usa cada uno."
+
+#: includes/tsosi-admin.php:508
+msgid "Plugin signatures"
+msgstr "Firmas de plugins"
+
+#: includes/tsosi-admin.php:518
+msgid "Status"
+msgstr "Estado"
+
+#: includes/tsosi-admin.php:527 includes/tsosi-tso-plugins-menu.php
+msgid "Active"
+msgstr "Activo"
+
+#: includes/tsosi-admin.php:551
+msgid "Select a plugin."
+msgstr "Selecciona un plugin."
+
+#: includes/tsosi-admin.php:556
+msgid "Enter a shortcode tag."
+msgstr "Introduce una etiqueta shortcode."
+
+#: includes/tsosi-admin.php:561
+msgid "Enter a block name."
+msgstr "Introduce un nombre de bloque."
+
+#: includes/tsosi-admin.php:574
+msgid "Invalid scan mode."
+msgstr "Modo de escaneo no válido."
+
+#: includes/tsosi-admin.php:630
+msgid "Plugin signatures refreshed."
+msgstr "Firmas de plugins actualizadas."
+
+#: includes/tsosi-bridge.php:47
+msgid ""
+"After uninstalling, clean leftover options and tables with TSO Options & "
+"Tables Cleaner."
+msgstr ""
+"Tras desinstalar, limpia opciones y tablas sobrantes con TSO Options & "
+"Tables Cleaner."
+
+#: includes/tsosi-bridge.php:62
+msgid ""
+"Activate TSO Options & Tables Cleaner to clean leftover options and tables "
+"after uninstalling."
+msgstr ""
+"Activa TSO Options & Tables Cleaner para limpiar opciones y tablas sobrantes"
+" tras desinstalar."
+
+#: includes/tsosi-bridge.php:72
+msgid ""
+"Install TSO Options & Tables Cleaner to clean leftover options and tables "
+"after uninstalling."
+msgstr ""
+"Instala TSO Options & Tables Cleaner para limpiar opciones y tablas "
+"sobrantes tras desinstalar."
+
+#: includes/tsosi-multisite.php:71
+msgid "TSO Stack Inspector — Multisite"
+msgstr "TSO Stack Inspector — Multisitio"
+
+#: includes/tsosi-multisite.php:74
+msgid ""
+"Scans run on each site separately. Open the inspector on the site you want "
+"to check."
+msgstr ""
+"Los escaneos se ejecutan en cada sitio por separado. Abre el inspector en el"
+" sitio que quieras revisar."
+
+#: includes/tsosi-multisite.php:81
+msgid "Search by domain/path…"
+msgstr "Buscar por dominio/ruta…"
+
+#: includes/tsosi-multisite.php:82
+msgid "Search"
+msgstr "Buscar"
+
+#: includes/tsosi-multisite.php:84
+msgid "Clear"
+msgstr "Limpiar"
+
+#. translators: 1: current page, 2: total pages, 3: total sites
+#: includes/tsosi-multisite.php:91
+msgid "Page %1$d of %2$d — %3$d site(s) total."
+msgstr "Página %1$d de %2$d — %3$d sitio(s) en total."
+
+#: includes/tsosi-multisite.php:99
+msgid "Site"
+msgstr "Sitio"
+
+#: includes/tsosi-multisite.php:100
+msgid "Inspector"
+msgstr "Inspector"
+
+#: includes/tsosi-multisite.php:112 includes/tsosi-tso-plugins-menu.php
+msgid "Open"
+msgstr "Abrir"
+
+#: includes/tsosi-plugin-usage.php:469
+msgid ""
+"Network-active (it is only activated: it must be deactivated before "
+"uninstalling)"
+msgstr ""
+"Activo en toda la red (solo está activado: hay que desactivarlo antes de "
+"desinstalar)"
+
+#: includes/tsosi-plugin-usage.php:471
+msgid "network-active"
+msgstr "activo en la red"
+
+#: includes/tsosi-plugin-usage.php:477
+msgid ""
+"The plugin is activated (this alone does not mean the site uses it; "
+"deactivate it before uninstalling)"
+msgstr ""
+"El plugin está activado (esto solo no significa que el sitio lo use; "
+"desactívalo antes de desinstalar)"
+
+#: includes/tsosi-plugin-usage.php:479
+msgid "the plugin is active"
+msgstr "el plugin está activo"
+
+#: includes/tsosi-plugin-usage.php:506
+msgid "Active on other sites of this network"
+msgstr "Activo en otros sitios de esta red"
+
+#: includes/tsosi-plugin-usage.php:508 includes/tsosi-plugin-usage.php:2852
+msgid "active on other network sites"
+msgstr "activo en otros sitios de la red"
+
+#: includes/tsosi-plugin-usage.php:519
+msgid ""
+"Not activated, but its PHP files are being loaded by other code (mu-plugin, "
+"include, loader)"
+msgstr ""
+"No está activado, pero otro código está cargando sus archivos PHP (mu-"
+"plugin, include, cargador)"
+
+#: includes/tsosi-plugin-usage.php:521
+msgid "its files are loaded by other code"
+msgstr "otro código carga sus archivos"
+
+#: includes/tsosi-plugin-usage.php:533
+msgid "WordPress paused this plugin after a fatal error"
+msgstr "WordPress ha pausado este plugin tras un error fatal"
+
+#: includes/tsosi-plugin-usage.php:602
+msgid "Other plugins declare it as a required dependency"
+msgstr "Otros plugins lo declaran como dependencia obligatoria"
+
+#: includes/tsosi-plugin-usage.php:604
+msgid "another plugin requires it"
+msgstr "otro plugin lo requiere"
+
+#. translators: 1: callbacks, 2: hooks
+#: includes/tsosi-plugin-usage.php:666
+msgid ""
+"It has %1$d callback(s) attached to %2$d WordPress hook(s) in this request"
+msgstr ""
+"Tiene %1$d callback(s) enganchados a %2$d hook(s) de WordPress en esta "
+"petición"
+
+#: includes/tsosi-plugin-usage.php:679
+msgid ""
+"It hooks into the output of public pages, so it probably adds something "
+"visible to the site (check the home page)"
+msgstr ""
+"Se engancha a la salida de las páginas públicas, así que probablemente añade"
+" algo visible al sitio (revisa la portada)"
+
+#: includes/tsosi-plugin-usage.php:681
+msgid "it hooks into public page output"
+msgstr "se engancha a la salida pública"
+
+#: includes/tsosi-plugin-usage.php:689
+msgid "Public AJAX actions (callable by visitors)"
+msgstr "Acciones AJAX públicas (las pueden llamar los visitantes)"
+
+#: includes/tsosi-plugin-usage.php:698
+msgid "Scheduled (WP-Cron) tasks handled by this plugin"
+msgstr "Tareas programadas (WP-Cron) gestionadas por este plugin"
+
+#: includes/tsosi-plugin-usage.php:708
+msgid "REST API routes served by this plugin"
+msgstr "Rutas de la API REST servidas por este plugin"
+
+#: includes/tsosi-plugin-usage.php:718
+msgid "Registers widgets"
+msgstr "Registra widgets"
+
+#. translators: %d: number of posts
+#: includes/tsosi-plugin-usage.php:777
+msgid "%d post(s) are saved to be edited with the classic editor"
+msgstr "%d entrada(s) se guardaron para editarse con el editor clásico"
+
+#: includes/tsosi-plugin-usage.php:780
+msgid "The classic editor is the default editor for the whole site"
+msgstr "El editor clásico es el editor por defecto de todo el sitio"
+
+#: includes/tsosi-plugin-usage.php:785
+msgid ""
+"The classic editor is in use here: without the plugin these posts open in "
+"the block editor"
+msgstr ""
+"El editor clásico se usa aquí: sin el plugin estas entradas se abren con el "
+"editor de bloques"
+
+#: includes/tsosi-plugin-usage.php:787
+msgid "posts are written with the classic editor"
+msgstr "hay entradas escritas con el editor clásico"
+
+#: includes/tsosi-plugin-usage.php:799
+msgid ""
+"Users have avatars set with this plugin: without it they fall back to the "
+"default avatar"
+msgstr ""
+"Hay usuarios con avatar configurado con este plugin: sin él pasan al avatar "
+"por defecto"
+
+#: includes/tsosi-plugin-usage.php:801
+msgid "users have avatars set with it"
+msgstr "hay usuarios con avatar configurado con él"
+
+#: includes/tsosi-plugin-usage.php:811
+msgid "files"
+msgstr "archivos"
+
+#: includes/tsosi-plugin-usage.php:814
+msgid "database"
+msgstr "base de datos"
+
+#: includes/tsosi-plugin-usage.php:820
+msgid ""
+"Automatic backups are scheduled. Do not uninstall it if you still need "
+"backups"
+msgstr ""
+"Hay copias de seguridad automáticas programadas. No lo desinstales si aún "
+"necesitas copias"
+
+#: includes/tsosi-plugin-usage.php:822
+msgid "automatic backups are scheduled"
+msgstr "hay copias automáticas programadas"
+
+#: includes/tsosi-plugin-usage.php:833
+msgid "Scheduled automatic cleaning is active"
+msgstr "Hay una limpieza automática programada activa"
+
+#: includes/tsosi-plugin-usage.php:835
+msgid "scheduled cleaning is active"
+msgstr "hay limpieza programada activa"
+
+#: includes/tsosi-plugin-usage.php:1528
+msgid ""
+"The public pages could not be read from the server, so front-end usage was "
+"NOT verified"
+msgstr ""
+"No se pudieron leer las páginas públicas desde el servidor, así que el uso "
+"en el front NO se ha verificado"
+
+#: includes/tsosi-plugin-usage.php:1530
+msgid "front-end usage not verified"
+msgstr "uso en el front sin verificar"
+
+#: includes/tsosi-plugin-usage.php:1541
+msgid ""
+"The public pages of the site load files or markup from this plugin, or its "
+"generated output (sitemap, robots.txt, feed) is served right now (visitors "
+"and crawlers see it)"
+msgstr ""
+"Las páginas públicas del sitio cargan archivos o marcado de este plugin, o "
+"se sirve ahora mismo su salida generada (sitemap, robots.txt, feed) (la ven "
+"visitantes y buscadores)"
+
+#: includes/tsosi-plugin-usage.php:1543
+msgid "the public pages show its output"
+msgstr "las páginas públicas muestran su salida"
+
+#: includes/tsosi-plugin-usage.php:1549
+msgid "Inline scripts on the public pages use names of this plugin"
+msgstr "Scripts en línea de las páginas públicas usan nombres de este plugin"
+
+#: includes/tsosi-plugin-usage.php:1551
+msgid "inline scripts on public pages use it"
+msgstr "scripts de las páginas públicas lo usan"
+
+#: includes/tsosi-plugin-usage.php:1842
+msgid ""
+"Custom post types with published or private entries (public pages/content "
+"depend on it)"
+msgstr ""
+"Tipos de contenido propios con entradas publicadas o privadas (hay contenido"
+" que depende de él)"
+
+#: includes/tsosi-plugin-usage.php:1844
+msgid "its custom post types have live entries"
+msgstr "sus tipos de contenido tienen entradas activas"
+
+#: includes/tsosi-plugin-usage.php:1851
+msgid ""
+"Non-public custom post types whose entries have not been edited for a long "
+"time (probably leftover data; check before deleting)"
+msgstr ""
+"Tipos de contenido no públicos cuyas entradas no se editan desde hace mucho "
+"(probablemente datos sobrantes; comprueba antes de borrar)"
+
+#: includes/tsosi-plugin-usage.php:1853
+msgid "its custom post types hold old entries"
+msgstr "sus tipos de contenido guardan entradas antiguas"
+
+#: includes/tsosi-plugin-usage.php:1860
+msgid "Custom post types with drafts/trashed entries (data would be orphaned)"
+msgstr ""
+"Tipos de contenido propios con borradores/papelera (los datos quedarían "
+"huérfanos)"
+
+#: includes/tsosi-plugin-usage.php:1862
+msgid "its custom post types hold data"
+msgstr "sus tipos de contenido guardan datos"
+
+#: includes/tsosi-plugin-usage.php:1883
+msgid "Custom taxonomies with terms"
+msgstr "Taxonomías propias con términos"
+
+#: includes/tsosi-plugin-usage.php:1885
+msgid "it owns taxonomies with terms"
+msgstr "tiene taxonomías con términos"
+
+#: includes/tsosi-plugin-usage.php:1912
+msgid ""
+"Widgets of this plugin in the inactive area (not shown on the site; remove "
+"them from Appearance → Widgets)"
+msgstr ""
+"Widgets de este plugin en la zona inactiva (no se muestran en el sitio; "
+"quítalos desde Apariencia → Widgets)"
+
+#: includes/tsosi-plugin-usage.php:1914
+msgid "it has widgets in the inactive area"
+msgstr "tiene widgets en la zona inactiva"
+
+#: includes/tsosi-plugin-usage.php:1978
+msgid "Database tables created by this plugin that still contain rows"
+msgstr ""
+"Tablas de base de datos creadas por este plugin que aún contienen filas"
+
+#: includes/tsosi-plugin-usage.php:1980
+msgid "its own tables hold data"
+msgstr "sus tablas propias guardan datos"
+
+#: includes/tsosi-plugin-usage.php:1987
+msgid "Database tables created by this plugin (empty)"
+msgstr "Tablas de base de datos creadas por este plugin (vacías)"
+
+#: includes/tsosi-plugin-usage.php:2026
+msgid "User roles created by the plugin (number of users)"
+msgstr "Roles de usuario creados por el plugin (número de usuarios)"
+
+#: includes/tsosi-plugin-usage.php:2028
+msgid "users have roles it created"
+msgstr "hay usuarios con roles que creó él"
+
+#: includes/tsosi-plugin-usage.php:2067
+msgid "Elementor widgets from this plugin are placed in pages"
+msgstr "Hay widgets de Elementor de este plugin colocados en páginas"
+
+#: includes/tsosi-plugin-usage.php:2069
+msgid "its builder widgets are used in pages"
+msgstr "sus widgets de builder se usan en páginas"
+
+#: includes/tsosi-plugin-usage.php:2127
+msgid "Scheduled WP-Cron events left behind by this plugin"
+msgstr "Eventos de WP-Cron programados que dejó este plugin"
+
+#: includes/tsosi-plugin-usage.php:2129
+msgid "cron events remain scheduled"
+msgstr "quedan eventos cron programados"
+
+#: includes/tsosi-plugin-usage.php:2169
+msgid "Pending Action Scheduler actions"
+msgstr "Acciones pendientes de Action Scheduler"
+
+#: includes/tsosi-plugin-usage.php:2171
+msgid "it has pending scheduled actions"
+msgstr "tiene acciones programadas pendientes"
+
+#: includes/tsosi-plugin-usage.php:2208
+msgid "Pages use a page template provided by this plugin"
+msgstr "Hay páginas que usan una plantilla de página de este plugin"
+
+#: includes/tsosi-plugin-usage.php:2210
+msgid "pages use its template"
+msgstr "páginas usan su plantilla"
+
+#: includes/tsosi-plugin-usage.php:2262
+msgid ""
+"A drop-in or mu-plugin references it (it keeps working even if the plugin is"
+" deactivated)"
+msgstr ""
+"Un drop-in o mu-plugin lo referencia (puede seguir funcionando aunque el "
+"plugin esté desactivado)"
+
+#: includes/tsosi-plugin-usage.php:2264
+msgid "a drop-in/mu-plugin references it"
+msgstr "un drop-in/mu-plugin lo referencia"
+
+#: includes/tsosi-plugin-usage.php:2277
+msgid "The root .htaccess contains rules that mention this plugin"
+msgstr "El .htaccess raíz contiene reglas que mencionan este plugin"
+
+#: includes/tsosi-plugin-usage.php:2279
+msgid ".htaccess rules mention it"
+msgstr "reglas de .htaccess lo mencionan"
+
+#: includes/tsosi-plugin-usage.php:2299
+msgid "Data/cache folders named after the plugin exist on disk"
+msgstr "Existen carpetas de datos/caché con el nombre del plugin en el disco"
+
+#: includes/tsosi-plugin-usage.php:2527
+msgid ""
+"The active theme, a mu-plugin or another active plugin calls this plugin's "
+"functions/classes directly"
+msgstr ""
+"El tema activo, un mu-plugin u otro plugin activo llama directamente a "
+"funciones/clases de este plugin"
+
+#: includes/tsosi-plugin-usage.php:2529
+msgid "other code calls its functions/classes"
+msgstr "otro código llama a sus funciones/clases"
+
+#: includes/tsosi-plugin-usage.php:2536
+msgid ""
+"Other code mentions it in a guarded check or by folder name (usually an "
+"optional integration)"
+msgstr ""
+"Otro código lo menciona en una comprobación protegida o por nombre de "
+"carpeta (normalmente una integración opcional)"
+
+#: includes/tsosi-plugin-usage.php:2544
+msgid "The code cross-check hit its time limit; some files were not read"
+msgstr ""
+"La comprobación cruzada de código alcanzó el límite de tiempo; algunos "
+"archivos no se leyeron"
+
+#: includes/tsosi-plugin-usage.php:2563
+msgid ""
+"Usage signals found (red/amber ones block uninstalling; grey ones are "
+"informational)"
+msgstr ""
+"Señales de uso encontradas (las rojas/ámbar impiden desinstalar; las grises "
+"son informativas)"
+
+#: includes/tsosi-plugin-usage.php:2633
+msgid "activation state (site, network, other sites, loaded by code)"
+msgstr "estado de activación (sitio, red, otros sitios, cargado por código)"
+
+#: includes/tsosi-plugin-usage.php:2634
+msgid "hooks, cron, REST routes and widgets in memory"
+msgstr "hooks, cron, rutas REST y widgets en memoria"
+
+#: includes/tsosi-plugin-usage.php:2635
+msgid ""
+"files and markup of the plugin in the HTML of a sample of public pages "
+"(home, latest posts, shop pages, one entry and archive per content type, one"
+" page per template)"
+msgstr ""
+"archivos y marcado del plugin en el HTML de una muestra de páginas públicas "
+"(portada, últimas entradas, páginas de tienda, una entrada y archivo por "
+"tipo de contenido, una página por plantilla)"
+
+#: includes/tsosi-plugin-usage.php:2636
+msgid "dependencies declared by other plugins"
+msgstr "dependencias declaradas por otros plugins"
+
+#: includes/tsosi-plugin-usage.php:2637
+msgid "custom post types, taxonomies and roles with data"
+msgstr "tipos de contenido, taxonomías y roles con datos"
+
+#: includes/tsosi-plugin-usage.php:2638
+msgid "own database tables and pending scheduled actions"
+msgstr "tablas propias y acciones programadas pendientes"
+
+#: includes/tsosi-plugin-usage.php:2639
+msgid "page templates and builder widgets placed in pages"
+msgstr "plantillas de página y widgets de builder colocados en páginas"
+
+#: includes/tsosi-plugin-usage.php:2640
+msgid "drop-ins, mu-plugins, .htaccess and data folders"
+msgstr "drop-ins, mu-plugins, .htaccess y carpetas de datos"
+
+#: includes/tsosi-plugin-usage.php:2641
+msgid "calls from the active theme, mu-plugins and other active plugins"
+msgstr "llamadas desde el tema activo, mu-plugins y otros plugins activos"
+
+#: includes/tsosi-plugin-usage.php:2698
+msgid ""
+"No real usage found. The plugin is only activated: deactivate it, check the "
+"site and then uninstall"
+msgstr ""
+"No se encontró uso real. El plugin solo está activado: desactívalo, "
+"comprueba el sitio y luego desinstala"
+
+#: includes/tsosi-plugin-usage.php:2705
+msgid "Do not uninstall — this plugin is still in use"
+msgstr "No desinstales — este plugin sigue en uso"
+
+#: includes/tsosi-plugin-usage.php:2716
+msgid "Only minor traces left — low risk, but review them before uninstalling"
+msgstr ""
+"Solo quedan huellas menores — riesgo bajo, pero revísalas antes de "
+"desinstalar"
+
+#: includes/tsosi-plugin-usage.php:2718
+msgid ""
+"No content found, but the plugin left important traces — check them before "
+"uninstalling"
+msgstr ""
+"No se encontró contenido, pero el plugin dejó huellas importantes — "
+"compruébalas antes de desinstalar"
+
+#: includes/tsosi-plugin-usage.php:2720
+msgid ""
+"No content found, but the plugin left other traces — review before "
+"uninstalling"
+msgstr ""
+"No se encontró contenido, pero el plugin dejó otras huellas — revisa antes "
+"de desinstalar"
+
+#: includes/tsosi-plugin-usage.php:2742
+msgid "Other signs that the theme is in use"
+msgstr "Otras señales de que el tema está en uso"
+
+#: includes/tsosi-plugin-usage.php:2744
+msgid "active / parent of the active theme / child themes"
+msgstr "activo / padre del tema activo / temas hijo"
+
+#: includes/tsosi-plugin-usage.php:2745
+msgid "pages assigned to its page templates"
+msgstr "páginas asignadas a sus plantillas de página"
+
+#: includes/tsosi-plugin-usage.php:2746
+msgid "custom post types and taxonomies it registers"
+msgstr "tipos de contenido y taxonomías que registra"
+
+#: includes/tsosi-plugin-usage.php:2747
+msgid "other network sites and default fallback theme"
+msgstr "otros sitios de la red y tema por defecto"
+
+#: includes/tsosi-plugin-usage.php:2762
+msgid "It is the active theme"
+msgstr "Es el tema activo"
+
+#: includes/tsosi-plugin-usage.php:2764
+msgid "it is the active theme"
+msgstr "es el tema activo"
+
+#: includes/tsosi-plugin-usage.php:2770
+msgid "It is the parent of the active child theme"
+msgstr "Es el tema padre del tema hijo activo"
+
+#: includes/tsosi-plugin-usage.php:2772
+msgid "parent of the active child theme"
+msgstr "padre del tema hijo activo"
+
+#: includes/tsosi-plugin-usage.php:2786
+msgid "Installed child themes depend on it"
+msgstr "Hay temas hijo instalados que dependen de él"
+
+#: includes/tsosi-plugin-usage.php:2788
+msgid "child themes depend on it"
+msgstr "temas hijo dependen de él"
+
+#: includes/tsosi-plugin-usage.php:2806
+msgid "Pages are assigned to this theme's page templates"
+msgstr "Hay páginas asignadas a plantillas de este tema"
+
+#: includes/tsosi-plugin-usage.php:2808
+msgid "pages use its page templates"
+msgstr "páginas usan sus plantillas"
+
+#: includes/tsosi-plugin-usage.php:2850
+msgid "Active on other sites of the network"
+msgstr "Activo en otros sitios de la red"
+
+#: includes/tsosi-plugin-usage.php:2861
+msgid "It is the configured default/fallback theme"
+msgstr "Es el tema por defecto/de respaldo configurado"
+
+#: includes/tsosi-plugin-usage.php:2863
+msgid "it is the fallback theme"
+msgstr "es el tema de respaldo"
+
+#: includes/tsosi-replace.php:186
+msgid "Invalid replace type."
+msgstr "Tipo de reemplazo no válido."
+
+#: includes/tsosi-replace.php:196
+msgid "Enter both find and replace values."
+msgstr "Introduce los valores de búsqueda y de reemplazo."
+
+#: includes/tsosi-replace.php:199
+msgid "Find and replace values are the same."
+msgstr "Los valores de búsqueda y reemplazo son iguales."
+
+#: includes/tsosi-replace.php:257
+msgid ""
+"The uploads folder is not writable, so the undo backup cannot be saved. "
+"Nothing was changed."
+msgstr ""
+"La carpeta uploads no es escribible, así que no se puede guardar la copia "
+"para deshacer. No se ha cambiado nada."
+
+#: includes/tsosi-replace.php:547
+msgid "Backup not found or expired."
+msgstr "Copia de seguridad no encontrada o caducada."
+
+#: includes/tsosi-reports.php:23
+msgid "Edit URL"
+msgstr "URL de edición"
+
+#: includes/tsosi-reports.php:35
+msgid "Name"
+msgstr "Nombre"
+
+#: includes/tsosi-reports.php:49
+msgid "File"
+msgstr "Archivo"
+
+#: includes/tsosi-reports.php:51
+msgid "Content"
+msgstr "Contenido"
+
+#: includes/tsosi-reports.php:52
+msgid "Data"
+msgstr "Datos"
+
+#: includes/tsosi-reports.php:54
+msgid "Risk detail"
+msgstr "Detalle del riesgo"
+
+#: includes/tsosi-scan-cache.php:603
+msgid "Site index is not ready yet. Building it in the background…"
+msgstr "El índice del sitio aún no está listo. Creándolo en segundo plano…"
+
+#: includes/tsosi-scan-cache.php:615
+msgid ""
+"Could not build the site index. Check that wp-content/uploads is writable "
+"for this plugin."
+msgstr ""
+"No se pudo crear el índice del sitio. Comprueba que wp-content/uploads "
+"permite escritura para este plugin."
+
+#: includes/tsosi-scan-cache.php:634
+msgid "A scan is already running. Wait for it to finish or cancel it first."
+msgstr "Ya hay un escaneo en curso. Espera a que termine o cancélalo primero."
+
+#: includes/tsosi-scan-cache.php:726
+msgid "No index build in progress."
+msgstr "No hay una creación de índice en curso."
+
+#: includes/tsosi-scan-cache.php:1072 includes/tsosi-scan-cache.php:1088
+#: includes/tsosi-scanner.php:1109 includes/tsosi-scanner.php:1144
+msgid "Post meta"
+msgstr "Meta del post"
+
+#: includes/tsosi-scan-cache.php:1258 includes/tsosi-scanner.php:1302
+msgid "Widget option"
+msgstr "Opción de widget"
+
+#: includes/tsosi-scan-cache.php:1274 includes/tsosi-scan-extended.php:380
+msgid "Theme mods"
+msgstr "Ajustes del tema"
+
+#: includes/tsosi-scan-cache.php:1289 includes/tsosi-scanner.php:1342
+msgid "wp_options"
+msgstr "wp_options"
+
+#: includes/tsosi-scan-cache.php:1333 includes/tsosi-scan-cache.php:1340
+#: includes/tsosi-scanner.php:1809 includes/tsosi-scanner.php:1816
+msgid "Navigation menu"
+msgstr "Menú de navegación"
+
+#: includes/tsosi-scan-extended.php:128
+msgid "User meta"
+msgstr "Meta de usuario"
+
+#: includes/tsosi-scan-extended.php:203
+msgid "Term meta"
+msgstr "Meta de término"
+
+#: includes/tsosi-scan-extended.php:281
+msgid "Comment meta"
+msgstr "Meta de comentario"
+
+#: includes/tsosi-scan-extended.php:446
+msgid "Active theme template"
+msgstr "Plantilla del tema activo"
+
+#: includes/tsosi-scan-extended.php:840
+msgid "Custom field"
+msgstr "Campo personalizado"
+
+#: includes/tsosi-scan-extended.php:860
+msgid "Post excerpt"
+msgstr "Extracto"
+
+#: includes/tsosi-scan-extended.php:892
+msgid "Term description"
+msgstr "Descripción del término"
+
+#: includes/tsosi-scan-extended.php:903 includes/tsosi-scanner.php:1716
+msgid "wp_options (no autoload)"
+msgstr "wp_options (sin autoload)"
+
+#: includes/tsosi-scan-history.php:323
+msgid "Could not load one or both history entries."
+msgstr "No se pudieron cargar una o ambas entradas del historial."
+
+#: includes/tsosi-scan-risk.php:73
+msgid "Likely safe to uninstall (no usage found in scanned content)"
+msgstr "Probablemente seguro desinstalar (sin uso en el contenido escaneado)"
+
+#: includes/tsosi-scan-risk.php:74
+msgid ""
+"Still review the database with Options Cleaner for leftover options/tables."
+msgstr ""
+"Aun así revisa la base de datos con Options Cleaner por opciones/tablas "
+"sobrantes."
+
+#: includes/tsosi-scan-risk.php:84
+msgid ""
+"Do not uninstall yet — shortcodes, blocks, or an active widget are still in "
+"use"
+msgstr ""
+"No desinstales aún — aún hay shortcodes, bloques o un widget activo en uso"
+
+#. translators: 1: content matches, 2: data matches
+#: includes/tsosi-scan-risk.php:87
+msgid ""
+"%1$d content match(es), %2$d data/meta match(es). Edit or replace them "
+"first."
+msgstr ""
+"%1$d coincidencia(s) de contenido, %2$d de datos/meta. Edítalas o "
+"sustitúyelas antes."
+
+#: includes/tsosi-scan-risk.php:99
+msgid "Content looks clear — review meta/options before uninstall"
+msgstr ""
+"El contenido parece limpio — revisa meta/opciones antes de desinstalar"
+
+#. translators: %d: data matches
+#: includes/tsosi-scan-risk.php:102
+msgid "%d meta/option/widget match(es)."
+msgstr "%d coincidencia(s) meta/opción/widget."
+
+#: includes/tsosi-scan-risk.php:178
+msgid "This is your active theme"
+msgstr "Este es tu tema activo"
+
+#: includes/tsosi-scan-risk.php:179
+msgid ""
+"Matches like its own theme_mods entry are expected while a theme is active "
+"and are not something to clean up. This scan is more useful on an inactive "
+"theme you're considering removing."
+msgstr ""
+"Coincidencias como su propia entrada theme_mods son normales mientras el "
+"tema está activo y no hay que limpiarlas. Este escaneo es más útil en un "
+"tema inactivo que estés valorando eliminar."
+
+#: includes/tsosi-scan-risk.php:190
+msgid "This tag was not found — but this only checks this one tag"
+msgstr "No se encontró esta etiqueta — pero esto solo comprueba esta etiqueta"
+
+#: includes/tsosi-scan-risk.php:191
+msgid ""
+"This does not check the plugin's widgets, options, or database footprint. "
+"Use the \"By plugin\" tab for a full check before uninstalling."
+msgstr ""
+"Esto no comprueba los widgets, opciones ni huella en la base de datos del "
+"plugin. Usa la pestaña \"Por plugin\" para una comprobación completa antes "
+"de desinstalar."
+
+#: includes/tsosi-scan-risk.php:202
+msgid "This tag appears in scanned content"
+msgstr "Esta etiqueta aparece en el contenido escaneado"
+
+#. translators: %d: match count
+#: includes/tsosi-scan-risk.php:205
+msgid ""
+"%d match(es) for this tag only. If it belongs to a plugin you plan to "
+"remove, check that plugin in the \"By plugin\" tab."
+msgstr ""
+"%d coincidencia(s) solo de esta etiqueta. Si pertenece a un plugin que vas a"
+" quitar, revisa ese plugin en la pestaña \"Por plugin\"."
+
+#: includes/tsosi-scan-risk.php:308
+msgid "No signatures detected"
+msgstr "Sin firmas detectadas"
+
+#: includes/tsosi-scanner.php:348
+msgid "No scan in progress."
+msgstr "No hay ningún escaneo en curso."
+
+#: includes/tsosi-scanner.php:356
+msgid "Scan session expired. Please start again."
+msgstr "La sesión de escaneo ha caducado. Vuelve a empezar."
+
+#: includes/tsosi-scanner.php:1022
+msgid "Post content"
+msgstr "Contenido del post"
+
+#: includes/tsosi-scanner.php:1066
+msgid "Block editor"
+msgstr "Editor de bloques"
+
+#: includes/tsosi-scanner.php:1676
+msgid "Active widget in sidebar"
+msgstr "Widget activo en barra lateral"
+
+#: includes/tsosi-storage.php:84 includes/tsosi-storage.php:87
+msgid "Forbidden."
+msgstr "Acceso denegado."
+
+#: includes/tsosi-support.php:93
+msgid "Open inspector"
+msgstr "Abrir inspector"
+
+#: includes/tsosi-support.php:110
+msgid "Blog"
+msgstr "Blog"
+
+#: includes/tsosi-support.php:122
+msgid "Donate"
+msgstr "Donar"
+
+#: includes/tsosi-usage-verdict.php:189
+msgid ""
+"Confirmed by direct evidence: something visible, stored or declared depends "
+"on it"
+msgstr ""
+"Confirmado por evidencia directa: algo visible, guardado o declarado depende"
+" de él"
+
+#: includes/tsosi-usage-verdict.php:194
+msgid "Based on indirect signs only"
+msgstr "Basado solo en indicios indirectos"
+
+#: includes/tsosi-usage-verdict.php:202
+msgid ""
+"Based on data or traces it left behind, not on proof that it is running now"
+msgstr ""
+"Basado en datos o huellas que dejó, no en una prueba de que se esté usando "
+"ahora"
+
+#: includes/tsosi-usage-verdict.php:207
+msgid ""
+"Only indirect hints (hooks, scripts, checks that could not be done); they "
+"may be harmless"
+msgstr ""
+"Solo indicios indirectos (hooks, scripts, comprobaciones que no se pudieron "
+"hacer); pueden ser inofensivos"
+
+#: includes/tsosi-usage-verdict.php:214
+msgid "Based on stored data found by the content scan"
+msgstr "Basado en datos guardados que encontró el escaneo de contenido"
+
+#: includes/tsosi-usage-verdict.php:230
+msgid ""
+"Some checks were only partial (public pages or code were not read in full)"
+msgstr ""
+"Algunas comprobaciones fueron parciales (no se leyeron por completo las "
+"páginas públicas o el código)"
+
+#: includes/tsosi-usage-verdict.php:236
+msgid ""
+"The public pages were read in full and nothing of this plugin showed up"
+msgstr ""
+"Las páginas públicas se leyeron por completo y no apareció nada de este "
+"plugin"
+
+#: includes/tsosi-usage-verdict.php:237
+msgid "Nothing found in content, data or code, and the plugin is not running"
+msgstr ""
+"No se encontró nada en contenido, datos o código, y el plugin no está en "
+"marcha"
+
+#. translators: %d: number of minutes
+#: includes/tsosi-scan-cache.php:405
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minuto"
+msgstr[1] "%d minutos"
+
+#. translators: %d: number of hours
+#: includes/tsosi-scan-cache.php:410
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d horas"
+
+#. translators: %d: number of days
+#: includes/tsosi-scan-cache.php:415
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d día"
+msgstr[1] "%d días"
+
+#. translators: %d: number of weeks
+#: includes/tsosi-scan-cache.php:420
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d semana"
+msgstr[1] "%d semanas"
+
+#. translators: %d: number of months
+#: includes/tsosi-scan-cache.php:425
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d mes"
+msgstr[1] "%d meses"
+
+#. translators: %d: number of years
+#: includes/tsosi-scan-cache.php:429
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d año"
+msgstr[1] "%d años"
+
+#: includes/tsosi-plugin-usage.php:1556
+msgid ""
+"The public pages load files (CSS/JS) of this plugin; many plugins do this on"
+" every page even when they show nothing there, so check whether anything "
+"visible depends on it"
+msgstr ""
+"Las páginas públicas cargan archivos (CSS/JS) de este plugin; muchos plugins"
+" lo hacen en todas las páginas aunque no muestren nada, así que comprueba si"
+" algo visible depende de él"
+
+#: includes/tsosi-plugin-usage.php:1558
+msgid "the public pages load its files"
+msgstr "las páginas públicas cargan sus archivos"
+
+#: includes/tsosi-plugin-usage.php:1870
+msgid ""
+"Non-public custom post types with recently edited entries (internal data of "
+"the plugin, such as forms or settings: visitors do not see it directly, but "
+"it would be orphaned)"
+msgstr ""
+"Tipos de contenido propios no públicos con entradas editadas hace poco "
+"(datos internos del plugin, como formularios o ajustes: los visitantes no "
+"los ven directamente, pero quedarían huérfanos)"
+
+#: includes/tsosi-plugin-usage.php:1872
+msgid "its custom post types hold recent internal data"
+msgstr "sus tipos de contenido guardan datos internos recientes"
+
+#. translators: %s: must-use plugin name
+#: includes/tsosi-scanner.php
+msgid "%s (must-use plugin)"
+msgstr "%s (plugin de uso obligatorio)"
+
+#. translators: %s: theme name
+#: includes/tsosi-scanner.php
+msgid "%s (theme)"
+msgstr "%s (tema)"
+
+#: includes/tsosi-scan-risk.php
+msgid "This block was not found — but this only checks this one block"
+msgstr ""
+"No se ha encontrado este bloque — pero esto solo comprueba este bloque"
+
+#: includes/tsosi-scan-risk.php
+msgid ""
+"A block is only found when it is inserted in content, templates or widget "
+"areas. A classic widget or a shortcode of the same plugin is not a block, "
+"and neither are its options or database footprint. Use the \"By plugin\" tab"
+" for a full check before uninstalling."
+msgstr ""
+"Un bloque solo se encuentra si está insertado en el contenido, en las "
+"plantillas o en las áreas de widgets. Un widget clásico o un shortcode del "
+"mismo plugin no es un bloque, ni tampoco sus opciones o datos en la base de "
+"datos. Usa la pestaña \"Por plugin\" para una comprobación completa antes de"
+" desinstalar."
+
+#: includes/tsosi-scan-risk.php
+msgid "This block appears in scanned content"
+msgstr "Este bloque aparece en el contenido escaneado"
+
+#. translators: %d: match count
+#: includes/tsosi-scan-risk.php
+msgid ""
+"%d match(es) for this block only. If it belongs to a plugin you plan to "
+"remove, check that plugin in the \"By plugin\" tab."
+msgstr ""
+"%d coincidencia(s) solo de este bloque. Si pertenece a un plugin que vas a "
+"quitar, revisa ese plugin en la pestaña \"Por plugin\"."
+
+#: includes/tsosi-admin-assets.php
+msgid ""
+"A scan is running. Changing the language reloads the page and its progress "
+"on screen will be lost. Continue?"
+msgstr ""
+"Hay un escaneo en curso. Cambiar el idioma recarga la página y se perderá su"
+" progreso en pantalla. ¿Quieres continuar?"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "More plugins"
+msgstr "Mas Plugins"
+
+msgid "More free plugins and themes"
+msgstr "Mas plugins y temas gratuitos"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Stack Inspector"
+msgstr "Stack Inspector"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Free tools from Tu Soporte Online. Install from WordPress.org when "
+"available, or open a product that is already active."
+msgstr ""
+"Herramientas gratuitas de Tu Soporte Online. Instálalas desde WordPress.org "
+"cuando estén disponibles, o abre un producto que ya esté activo."
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "On WordPress.org"
+msgstr "En WordPress.org"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Swiss Knife"
+msgstr "Swiss Knife"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Options & Tables Cleaner"
+msgstr "Options & Tables Cleaner"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Link Inspector"
+msgstr "Link Inspector"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Login Organizer"
+msgstr "Login Organizer"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Image Master"
+msgstr "Image Master"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "View on WordPress.org"
+msgstr "Ver en WordPress.org"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Other TSO products (not on WordPress.org)"
+msgstr "Otros productos TSO (no en WordPress.org)"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "These are distributed outside the WordPress.org plugin directory."
+msgstr ""
+"Estos se distribuyen fuera del directorio de plugins de WordPress.org."
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Admin Notices"
+msgstr "Admin Notices"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "RSS Noticias"
+msgstr "RSS Noticias"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Tabs Widget"
+msgstr "Widget de pestañas"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Tabla Liga"
+msgstr "Tabla Liga"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "TSO Blog (theme)"
+msgstr "TSO Blog (tema)"
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Widget / block — no admin settings page."
+msgstr "Widget / bloque — sin página de ajustes."
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Widget / shortcode — no admin settings page."
+msgstr "Widget / shortcode — sin página de ajustes."
+
+#: includes/tsosi-admin.php includes/tsosi-tso-plugins-menu.php
+msgid "Theme — customize in Appearance."
+msgstr "Tema — personaliza en Apariencia."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Visit tusoporteonline.es/blog"
+msgstr "Visita tusoporteonline.es/blog"
+
+msgid "WordPress.org profile"
+msgstr "Perfil de WordPress.org"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Activate"
+msgstr "Activar"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Install from your site"
+msgstr "Instalar desde tu sitio"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Download"
+msgstr "Descargar"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Widgets"
+msgstr "Widgets"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Visit site"
+msgstr "Visitar el sitio"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "☕ Support Tu Soporte Online"
+msgstr "☕ Apoya Tu Soporte Online"
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"All-in-one maintenance toolkit: clean options and tables, inspect the stack,"
+" manage cron, mail and developer tools from one dashboard."
+msgstr ""
+"Kit de mantenimiento todo-en-uno: limpia opciones y tablas, inspecciona el "
+"stack, gestiona cron, correo y herramientas de desarrollo desde un solo "
+"panel."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Keep your WordPress database lean and fast. Clean wp_options, orphan "
+"metadata, revisions and leftover tables — with SQL backups before you delete"
+" anything."
+msgstr ""
+"Mantén la base de datos de WordPress ligera y rápida. Limpia wp_options, "
+"metadatos huérfanos, revisiones y tablas sobrantes — con copias SQL antes de"
+" borrar nada."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Find and fix broken links across your whole site without opening each post. "
+"Checks posts, pages, menus and more for SEO hygiene and peace of mind."
+msgstr ""
+"Encuentra y repara enlaces rotos en todo el sitio sin abrir cada entrada. "
+"Revisa entradas, páginas, menús y más para el SEO y la tranquilidad."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Know where a plugin is still used before you remove it. Scans shortcodes, "
+"blocks and meta and gives a safe, review or risk verdict."
+msgstr ""
+"Sabe dónde se usa aún un plugin antes de quitarlo. Escanea shortcodes, "
+"bloques y meta y da un veredicto seguro, a revisar o de riesgo."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Give your site its own login, registration and password-reset pages so "
+"visitors never see wp-login.php. Optional redirects, restrictions and two-"
+"factor auth."
+msgstr ""
+"Da a tu sitio páginas propias de acceso, registro y restablecimiento de "
+"contraseña para que los visitantes no vean wp-login.php. Redirecciones, "
+"restricciones y 2FA opcionales."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Convert uploads to WebP or AVIF, compress PDFs and repair your media "
+"library. Finds orphan images, leftover sizes and broken image URLs."
+msgstr ""
+"Convierte subidas a WebP o AVIF, comprime PDF y repara la biblioteca "
+"multimedia. Encuentra imágenes huérfanas, tamaños sobrantes y URLs de imagen"
+" rotas."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Hides annoying plugin notices (promos, backups, “please rate us”) in wp-"
+"admin while keeping WordPress core notices intact. Reveal them anytime from "
+"the admin bar."
+msgstr ""
+"Oculta los avisos molestos de plugins (promos, copias, “valóranos”) en wp-"
+"admin y deja intactos los avisos del núcleo. Muéstralos cuando quieras desde"
+" la barra de administración."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Shows news from an RSS feed in a widget or block — handy for Tu Soporte "
+"Online headlines on your own site."
+msgstr ""
+"Muestra noticias de un feed RSS en un widget o bloque — ideal para titulares"
+" de Tu Soporte Online en tu propio sitio."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"Tabbed content widget and block to group posts or custom panels without "
+"cluttering the sidebar."
+msgstr ""
+"Widget y bloque de contenido con pestañas para agrupar entradas o paneles "
+"sin saturar la barra lateral."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"League standings table via widget or shortcode — scores and ranking for "
+"sports sites."
+msgstr ""
+"Tabla de clasificación vía widget o shortcode — puntos y ranking para sitios"
+" deportivos."
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"The Tu Soporte Online blog theme. Customize layout and branding under "
+"Appearance."
+msgstr ""
+"El tema del blog de Tu Soporte Online. Personaliza el diseño y la marca en "
+"Apariencia."
+
+#: includes/tsosi-admin.php:101
+msgid "Unknown language."
+msgstr "Idioma desconocido."
+
+#: includes/tsosi-tso-plugins-menu.php:452
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: includes/tsosi-admin.php:591
+msgctxt "Status of a plugin"
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: includes/class-tsosi-cli-audit-inactive-command.php:58
+msgid ""
+"Only the first 60 inactive plugins were audited; some were not checked."
+msgstr ""
+"Solo se han auditado los primeros 60 plugins inactivos; algunos no se han "
+"comprobado."
+
+#: includes/class-tsosi-cli-scan-command.php:74
+msgid "Provide --plugin, --shortcode, --block, or --theme."
+msgstr "Indica --plugin, --shortcode, --block o --theme."
+
+#: includes/class-tsosi-cli-scan-command.php:101
+msgid "Scan did not finish in time."
+msgstr "El escaneo no ha terminado a tiempo."
+
+#: includes/tsosi-cli.php:69
+msgid "Index build did not finish in time."
+msgstr "La creación del índice no ha terminado a tiempo."
+
+#: includes/tsosi-admin.php:218 includes/tsosi-admin-features.php:471
+msgctxt "content type filter"
+msgid "shortcode"
+msgstr "shortcode"
+
+#: includes/tsosi-admin.php:219 includes/tsosi-admin-features.php:472
+msgctxt "content type filter"
+msgid "block"
+msgstr "bloque"
+
+#: includes/tsosi-admin.php:220
+msgctxt "content type filter"
+msgid "meta"
+msgstr "meta"
+
+#: includes/tsosi-admin.php:221
+msgctxt "content type filter"
+msgid "widget"
+msgstr "widget"
+
+#: includes/tsosi-admin.php:222
+msgctxt "content type filter"
+msgid "option"
+msgstr "opción"
+
+#: includes/tsosi-admin.php:223
+msgctxt "content type filter"
+msgid "menu"
+msgstr "menú"
+
+#: includes/tsosi-admin-features.php:229
+msgctxt "Post status"
+msgid "Published"
+msgstr "Publicada"
+
+#: includes/tsosi-admin-features.php:231
+msgctxt "Post status"
+msgid "Draft"
+msgstr "Borrador"
+
+#: includes/tsosi-admin-features.php:233
+msgctxt "Post status"
+msgid "Pending"
+msgstr "Pendiente"
+
+#: includes/tsosi-admin-features.php:235
+msgctxt "Post status"
+msgid "Scheduled"
+msgstr "Programada"
+
+#: includes/tsosi-admin-features.php:237
+msgctxt "Post status"
+msgid "Private"
+msgstr "Privada"
+
+#: includes/tsosi-admin-features.php:239
+msgctxt "Post status"
+msgid "Inherit"
+msgstr "Heredado"

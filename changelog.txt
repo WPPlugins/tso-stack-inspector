@@ -1,0 +1,59 @@
+== Changelog ==
+
+= 1.0.7 =
+* New: shortcode lists show which plugin, theme or WordPress registers each tag
+* Fix: shortcode/block searches show their matches; filters reset per scan; results return with their tab; language change keeps tab and context and shows the search results again; the page no longer reloads by itself while you are using it; short Options Cleaner link opens its WP-OPTIONS tab
+* Internal code cleanup: type annotations and unused code removed
+
+= 1.0.6 =
+* Verdict: scripts/styles a plugin merely loads on every page, internal non-public data (such as saved forms) and shortcode tags that another plugin renders no longer trigger "do not uninstall"; they are shown as "review"; libraries shared between plugins (Composer, Jetpack packages, bundled vendor folders) and cache drop-ins redefining core functions no longer cause a false "do not uninstall"
+* All interface texts now use WordPress translations (gettext), so language packs work; Catalan and Spanish are bundled and every text follows the language chosen in the plugin, including the cache age
+* Mobile admin without horizontal overflow; scan options fall back to defaults when saved empty; "#" comments in the ignore list
+* Exports: CSV files share one naming scheme, translated headers and the same columns as WP-CLI
+* Blocks of modern plugins are recognised by their editor script handles; removed unused code and strings
+
+= 1.0.5 =
+* The verdict is graded: a priority (low/medium/high) and a confidence level (high/medium/low) with the reason, and indirect hints are labelled so they are not mistaken for proof; the inactive-plugins audit in WP-CLI also shows the confidence
+* The public site check reads a wider sample of your pages (home, latest posts and page, shop pages, one entry and archive per content type, one page per custom template) and only treats silence as "not used" when every page that exists was read
+* Scans no longer fill your 404 log: pages that answer 404 are skipped for a week, robots.txt, sitemaps and feed are read only for sitemap, SEO and feed plugins, and the pages read are reused for two minutes while nothing changed
+* New: widgets left in the inactive area, and old non-public post types with their volume and last edit date, are reported
+* The readme now describes exactly which requests the plugin makes (only to your own site) and which data it stores
+
+= 1.0.4 =
+* Replace refuses to edit content when the undo backup cannot be saved, and backup/history file names are harder to guess; Replace and Cancel recover from network errors instead of freezing
+* Faster, more reliable scans: no posts processed twice when two requests overlap, much faster orphan finder, fixed double-encoded plugin links, and uninstall also removes leftover lock files
+* A merely activated plugin is no longer reported as "do not uninstall": only real usage (content, widgets, code calling it, tables with data, post types, scheduled tasks, dependencies, public output) blocks the verdict, and the verdict shows only the reasons that matter
+* Plugin scans check your own public pages, sitemaps, robots.txt and feeds for files and markup of the plugin, and list what was found and where
+* Fewer false positives (log options and constants of other plugins, bundled libraries, Free/Pro editions, drop-ins, mu-plugins, the site's own domain, post types of other plugins)
+* New checks for Classic Editor, One User Avatar, UpdraftPlus and Options & Tables Cleaner
+
+= 1.0.3 =
+* An active plugin is no longer reported as "likely safe to uninstall": new "in use" checks (hooks, cron, REST, post types, taxonomies, tables, dependencies, theme and other plugins) also used by the inactive audit and theme scan
+* Scans also cover custom fields, excerpts, term descriptions, non-autoloaded options, non-public post types and shortcodes/blocks hardcoded in theme templates; fewer false positives (widgets, core options)
+* Better signature discovery (constants, loops, page builders, JavaScript-only blocks, runtime widgets) and more reliable orphan detection
+* Compact header and cache strip, faster AJAX tab switching, CSV export opens correctly in Spanish/Catalan Excel, background scans chained as one-off cron events
+* Theme scan falls back to the active theme; shortcode/block risk wording is tag-scoped; Refresh signatures starts at once
+
+= 1.0.2 =
+* Support (Ko-fi) donation button in the admin header
+* New: Auto/Day/Night plugin visuals 
+* Scan, compare and replace buttons stay disabled until a plugin, shortcode, block or theme is chosen
+* History "View" now scrolls to the loaded results and reports errors
+* Built-in signatures for Elementor and Elementor Pro (elementor-template shortcode, _elementor_ meta)
+* Replace no longer strips backslashes from post content (block JSON, escaped quotes), also when undoing
+* Core blocks can be searched as core/paragraph or paragraph; blocks stored in page-builder JSON are detected
+* Orphan finder no longer flags shortcodes/blocks of active plugins that only register on the front end
+
+= 1.0.1 =
+* Faster first load: the admin screen opens immediately and prepares plugin signatures in the background with a progress notice
+* Plugin signature discovery walks each plugin folder once (skipping vendor/node_modules) and reads each file once
+* Single-file plugins are no longer profiled with the whole plugins folder
+* Site index checks no longer decode the cached index on every page load
+* Faster site index build (time-boxed steps with primed post caches) and faster cached scans/audits (posts are loaded only on a match)
+* Site index stores compact shortcode/block digests instead of full post content and page-builder meta (much smaller, faster to load and scan)
+* Obsolete site-index files are deleted when a new index is saved instead of piling up in uploads
+* Scans and the inactive-plugins audit wait for the background signature warm-up instead of building every profile inside one request
+* Inactive-plugins audit reads user/term/comment meta keys once instead of once per plugin
+
+= 1.0.0 =
+* First version

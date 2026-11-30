@@ -1,0 +1,420 @@
+/**
+ * TSO Plugins menu marks + branded hub (Stack Inspector branded hub (LI reference)).
+ * Prefix: tsosi-
+ */
+
+/* --- TSO Plugins parent: brand-blue mouse (WP filters SVG icons to white otherwise) --- */
+#adminmenu #toplevel_page_tso-plugins .wp-menu-image.svg {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235eb3ff' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3Cpath fill='none' stroke='%235eb3ff' stroke-width='1.4' stroke-linecap='round' d='M10 18.6c1.35.45 2.9.15 3.8-.85'/%3E%3C/svg%3E") !important;
+	background-size: 22px 22px !important;
+	background-position: center !important;
+	background-repeat: no-repeat !important;
+	filter: none !important;
+	opacity: 1 !important;
+	overflow: hidden;
+}
+
+/* The menu icon SVG has no width/height, so the <img> can paint far outside the
+ * 36px slot. The blue mouse is the background above; do not also paint the img. */
+#adminmenu #toplevel_page_tso-plugins .wp-menu-image.svg img {
+	display: none !important;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+}
+
+/* Phone (≤782px): WP takes .wp-menu-image out of flow (position:absolute) and
+ * hides #adminmenuwrap, but those icons — ours and other plugins' dashicons —
+ * still paint over the admin bar and the page title. Park them off-canvas
+ * until the hamburger opens the menu.
+ * wp-responsive-open is on #wpwrap, not body.
+ *
+ * The toolbar is one 46px row. Core hides unknown nodes with
+ * `#wp-toolbar > ul > li { display: none }`. SweepPress prints this later, in
+ * admin_head, and wins:
+ *   #wpadminbar li#wp-admin-bar-sweeppress-menu { display: block }
+ * The trash icon then floats onto the next line, over the page title. The
+ * profile group (.ab-top-secondary) is float:right and position:static at this
+ * width, so once the row is full it wraps onto the title too (the avatar on
+ * the right). Hide the SweepPress node and pin the profile to the top-right
+ * of the 46px bar. The hamburger is #wp-admin-bar-menu-toggle and is not matched. */
+@media screen and (max-width: 782px) {
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-menu-image,
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-menu-image img,
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-submenu {
+		position: fixed !important;
+		left: -100vw !important;
+		top: 0 !important;
+		width: 1px !important;
+		height: 1px !important;
+		margin: 0 !important;
+		padding: 0 !important;
+		overflow: hidden !important;
+		visibility: hidden !important;
+		clip-path: inset(50%);
+		pointer-events: none !important;
+	}
+
+	body.wp-admin #wpadminbar li#wp-admin-bar-sweeppress-menu {
+		display: none !important;
+	}
+
+	body.wp-admin #wpadminbar #wp-toolbar > ul.ab-top-secondary {
+		position: absolute !important;
+		top: 0;
+		right: 0;
+		left: auto;
+		float: none;
+		height: 46px;
+		z-index: 100001;
+	}
+
+	body.wp-admin #wpadminbar #wp-admin-bar-root-default {
+		margin-right: 52px;
+	}
+
+	body.rtl.wp-admin #wpadminbar #wp-toolbar > ul.ab-top-secondary {
+		right: auto;
+		left: 0;
+	}
+
+	body.rtl.wp-admin #wpadminbar #wp-admin-bar-root-default {
+		margin-right: 0;
+		margin-left: 52px;
+	}
+
+	/* Closed phone menu: core uses display:none on #adminmenuwrap, but a later
+	 * rule can leave it painted. Absolute .wp-menu-image (the blue mouse) and
+	 * submenu marks then sit on the toolbar and the page title.
+	 * Hide the whole wrap until the hamburger adds wp-responsive-open. */
+	#wpwrap:not(.wp-responsive-open) #adminmenuwrap,
+	#wpwrap:not(.wp-responsive-open) #adminmenuback {
+		display: none !important;
+	}
+
+	#wpwrap.wp-responsive-open #adminmenuwrap,
+	body.wp-responsive-open #adminmenuwrap {
+		display: block !important;
+	}
+
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-menu-image,
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-menu-image img,
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-submenu,
+	#wpwrap:not(.wp-responsive-open) #adminmenu .wp-submenu a::before {
+		display: none !important;
+		background-image: none !important;
+		content: none !important;
+	}
+}
+
+#adminmenu #toplevel_page_tso-plugins:hover .wp-menu-image.svg,
+#adminmenu #toplevel_page_tso-plugins.opensub .wp-menu-image.svg,
+#adminmenu #toplevel_page_tso-plugins.wp-has-current-submenu .wp-menu-image.svg,
+#adminmenu #toplevel_page_tso-plugins.current .wp-menu-image.svg,
+#adminmenu li#toplevel_page_tso-plugins:hover a .wp-menu-image.svg,
+#adminmenu li#toplevel_page_tso-plugins.wp-has-current-submenu a .wp-menu-image.svg {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235eb3ff' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3Cpath fill='none' stroke='%235eb3ff' stroke-width='1.4' stroke-linecap='round' d='M10 18.6c1.35.45 2.9.15 3.8-.85'/%3E%3C/svg%3E") !important;
+	filter: none !important;
+	opacity: 1 !important;
+}
+
+#adminmenu #toplevel_page_tso-plugins .wp-submenu a[href$="page=tso-plugins"]::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 6px;
+	vertical-align: text-bottom;
+	background-color: #5eb3ff;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23000' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3C/svg%3E");
+}
+
+#adminmenu #toplevel_page_tso-plugins .wp-submenu a[href$="page=tso-stack-inspector"]::before {
+	content: "";
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	margin-right: 6px;
+	vertical-align: text-bottom;
+	background: no-repeat center / contain;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.5' y='2' width='15' height='4' rx='1' fill='%230891b2'/%3E%3Crect x='2.5' y='8' width='15' height='4' rx='1' fill='%230e7490'/%3E%3Crect x='2.5' y='14' width='15' height='4' rx='1' fill='%23155e75'/%3E%3C/svg%3E");
+}
+
+/* --- Hide third-party admin notices (FileOrganizer, SweepPress, etc.) ---
+ * Hub: every notice. Stack Inspector: the same selectors, except this
+ * plugin's own .inline notices.
+ */
+body.toplevel_page_tso-plugins .notice,
+body.toplevel_page_tso-plugins .update-nag,
+body.toplevel_page_tso-plugins .updated,
+body.toplevel_page_tso-plugins .error,
+body.toplevel_page_tso-plugins div[class*="notice"],
+body.tso-plugins_page_tso-stack-inspector .notice:not(.inline),
+body.tso-plugins_page_tso-stack-inspector .update-nag,
+body.tso-plugins_page_tso-stack-inspector .updated:not(.inline),
+body.tso-plugins_page_tso-stack-inspector .error:not(.inline),
+body.tso-plugins_page_tso-stack-inspector div[class*="notice"]:not(.inline) {
+	display: none !important;
+}
+
+/* --- TSO Plugins hub (branded catalog) --- */
+.wrap.tsosi-hub-wrap {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+	--tsosi-hub-ink: #1d2327;
+	--tsosi-hub-muted: #646970;
+	--tsosi-hub-accent: #5eb3ff;
+	--tsosi-hub-navy: #1a2332;
+}
+
+.tsosi-hub-hero {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+	margin: 12px auto 24px;
+	padding: 22px 24px;
+	background: linear-gradient(135deg, var(--tsosi-hub-navy) 0%, #243447 100%);
+	border-radius: 8px;
+	color: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+	text-align: center;
+}
+
+.tsosi-hub-hero-icon {
+	flex: 0 0 56px;
+	width: 56px;
+	height: 56px;
+	border-radius: 14px;
+	background-color: rgba(255, 255, 255, 0.08);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%235eb3ff' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3Cpath fill='none' stroke='%235eb3ff' stroke-width='1.4' stroke-linecap='round' d='M10 18.6c1.35.45 2.9.15 3.8-.85'/%3E%3C/svg%3E");
+	background-size: 36px 36px;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+.tsosi-hub-hero-text {
+	min-width: 0;
+	flex: 1 1 auto;
+	text-align: left;
+}
+
+.tsosi-hub-kicker {
+	margin: 0 0 4px;
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--tsosi-hub-accent);
+	font-weight: 600;
+}
+
+.tsosi-hub-hero h1 {
+	margin: 0 0 8px;
+	color: #fff;
+	font-size: 1.6em;
+	line-height: 1.25;
+}
+
+.tsosi-hub-intro {
+	margin: 0;
+	color: #c5d0dc;
+	max-width: 52em;
+}
+
+.tsosi-hub-site {
+	margin: 12px 0 0;
+}
+
+.tsosi-hub-site a {
+	color: var(--tsosi-hub-accent);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.tsosi-hub-site a:hover,
+.tsosi-hub-site a:focus {
+	color: #fff;
+	text-decoration: underline;
+}
+
+.tsosi-hub-section {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 18px 22px 10px;
+	margin-bottom: 20px;
+}
+
+.tsosi-hub-section h2 {
+	margin: 0 0 6px;
+	font-size: 1.15em;
+	color: var(--tsosi-hub-ink);
+}
+
+.tsosi-hub-section-other {
+	border-left: 4px solid var(--tsosi-hub-accent);
+}
+
+.tsosi-hub-list {
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tsosi-hub-item {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	padding: 14px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.tsosi-hub-item-main {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.tsosi-hub-name {
+	display: block;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--tsosi-hub-ink);
+}
+
+.tsosi-hub-summary {
+	margin: 6px 0 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--tsosi-hub-muted);
+	max-width: 42em;
+}
+
+.tsosi-hub-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	flex: 0 1 auto;
+	justify-content: flex-end;
+}
+
+.tsosi-hub-donate-row {
+	margin: 16px 0 8px;
+	padding-top: 12px;
+	border-top: 1px solid #f0f0f1;
+	text-align: center;
+}
+
+.tsosi-hub-donate {
+	display: inline-block;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 2.15384615;
+	padding: 0 14px;
+	color: #1d2327;
+	background: #f6f7f7;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.tsosi-hub-donate:hover,
+.tsosi-hub-donate:focus {
+	background: #fff;
+	border-color: var(--tsosi-hub-accent);
+	color: #0a4b78;
+}
+
+.tsosi-hub-note {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: var(--tsosi-hub-muted);
+}
+
+.tsosi-hub-badge {
+	display: inline-block;
+	font-size: 12px;
+	line-height: 1.4;
+	padding: 2px 8px;
+	border-radius: 3px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+
+.tsosi-hub-badge-active {
+	background: #edfaef;
+	color: #007017;
+}
+
+@media screen and (max-width: 782px) {
+	/* #wpcontent is padded on the left only. Equal inset so the hero and the
+	 * catalog card share the same right edge. */
+	body.toplevel_page_tso-plugins #wpcontent {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.wrap.tsosi-hub-wrap {
+		margin-left: 12px !important;
+		margin-right: 12px !important;
+		max-width: none;
+		width: auto;
+		box-sizing: border-box;
+	}
+
+	.tsosi-hub-hero,
+	.tsosi-hub-section {
+		box-sizing: border-box;
+		width: 100%;
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: 0;
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.tsosi-hub-hero {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.tsosi-hub-hero-text {
+		text-align: center;
+		width: 100%;
+	}
+
+	.tsosi-hub-item {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	.tsosi-hub-item-main {
+		flex: 1 1 auto;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.tsosi-hub-actions {
+		justify-content: flex-end;
+		align-self: flex-end;
+		width: auto;
+		max-width: 100%;
+		min-width: 0;
+		margin-left: auto;
+		box-sizing: border-box;
+	}
+}
