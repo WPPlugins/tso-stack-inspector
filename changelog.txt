@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 1.0.9 =
+* Fix: notices on TSO Plugins appear in the standard WordPress position.
+* Uploads: leftover snapshot, index, history and lock files are cleaned up automatically.
+* Scan history keeps one copy of the same matches.
+* Language: the first visit follows the user's WordPress language.
+
+= 1.0.8 =
+* Fix: Night mode paints the whole admin canvas dark.
+* Fix: other plugins' notices stay hidden on Stack Inspector.
+* Admin menu: Stack Inspector moves under the TSO Plugins menu.
+
 = 1.0.7 =
 * New: shortcode lists show which plugin, theme or WordPress registers each tag
 * Fix: shortcode/block searches show their matches; filters reset per scan; results return with their tab; language change keeps tab and context and shows the search results again; the page no longer reloads by itself while you are using it; short Options Cleaner link opens its WP-OPTIONS tab

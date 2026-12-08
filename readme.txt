@@ -4,9 +4,9 @@ Contributors: deadko
 Donate link: https://ko-fi.com/deadko_cat
 Tags: shortcode, block, maintenance, gutenberg, uninstall
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,9 @@ No data is transmitted to external servers: the only requests the plugin makes g
 
 == Changelog ==
 
+= 1.1.2 =
+* Tested up to WordPress 7.2.
+
 = 1.1.1 =
 * Site index: no popup after rebuilding; the status bar shows it is ready.
 * Fix: custom field search in posts no longer fails or misses matches.
@@ -120,16 +123,5 @@ No data is transmitted to external servers: the only requests the plugin makes g
 * Speed: tabs are cached and preloaded, so switching is faster.
 * Fix: the page no longer jumps to the top while scrolling.
 * Fix: translations no longer mix languages.
-
-= 1.0.9 =
-* Fix: notices on TSO Plugins appear in the standard WordPress position.
-* Uploads: leftover snapshot, index, history and lock files are cleaned up automatically.
-* Scan history keeps one copy of the same matches.
-* Language: the first visit follows the user's WordPress language.
-
-= 1.0.8 =
-* Fix: Night mode paints the whole admin canvas dark.
-* Fix: other plugins' notices stay hidden on Stack Inspector.
-* Admin menu: Stack Inspector moves under the TSO Plugins menu.
 
 See changelog.txt in the plugin folder for older versions.
