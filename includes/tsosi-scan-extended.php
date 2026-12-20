@@ -522,7 +522,11 @@ function tsosi_scan_prime_post_meta_light( $post_ids ) {
 				continue;
 			}
 			$took[ $post_id . ':' . $meta_key ] = true;
-			$value                              = maybe_unserialize( isset( $row['meta_value'] ) ? $row['meta_value'] : '' );
+			$value                              = isset( $row['meta_value'] ) ? $row['meta_value'] : '';
+			if ( is_serialized( $value ) ) {
+				// Only a serialized string is of use here; arrays and objects are skipped without being unserialized.
+				$value = is_serialized_string( $value ) ? maybe_unserialize( $value ) : '';
+			}
 			if ( ! is_string( $value ) || '' === $value || strlen( $value ) > 500000 ) {
 				continue;
 			}
@@ -1199,6 +1203,10 @@ function tsosi_scan_db_like_patterns( $needles ) {
 			continue;
 		}
 		$patterns[] = '%' . $wpdb->esc_like( 'wp:' . $name ) . '%';
+		if ( 0 === strpos( $name, 'core/' ) ) {
+			// Core blocks are stored without their namespace ("wp:paragraph").
+			$patterns[] = '%' . $wpdb->esc_like( 'wp:' . substr( $name, 5 ) ) . '%';
+		}
 		if ( false !== strpos( $name, '/' ) ) {
 			// Page-builder / JSON storage escapes the slash.
 			$patterns[] = '%' . $wpdb->esc_like( 'wp:' . str_replace( '/', '\\/', $name ) ) . '%';

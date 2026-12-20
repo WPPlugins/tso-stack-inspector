@@ -17,6 +17,15 @@ if ( ! defined( 'TSOSI_PROFILE_MAX_FILES' ) ) {
 	define( 'TSOSI_PROFILE_MAX_FILES', 300 );
 }
 
+if ( ! defined( 'TSOSI_PROFILE_MORE_FILES' ) ) {
+	// Files past the main cap that an inactive plugin's shortcode search may still read.
+	define( 'TSOSI_PROFILE_MORE_FILES', 1200 );
+}
+
+if ( ! defined( 'TSOSI_PROFILE_MORE_FILE_BYTES' ) ) {
+	define( 'TSOSI_PROFILE_MORE_FILE_BYTES', 2097152 );
+}
+
 if ( ! defined( 'TSOSI_PROFILE_MAX_BLOCK_JSON' ) ) {
 	define( 'TSOSI_PROFILE_MAX_BLOCK_JSON', 200 );
 }
@@ -133,7 +142,7 @@ function tsosi_profile_memo_flush_sources() {
  * transients, widgets, block.json), which is what made the first load so slow.
  *
  * @param string $plugin_dir Absolute plugin path.
- * @return array{php:string[],json:string[],js:string[]}
+ * @return array{php:string[],php_more:string[],json:string[],js:string[]}
  */
 function tsosi_profile_scan_plugin_tree( $plugin_dir ) {
 	$plugin_dir = untrailingslashit( wp_normalize_path( (string) $plugin_dir ) );
@@ -143,9 +152,10 @@ function tsosi_profile_scan_plugin_tree( $plugin_dir ) {
 	}
 
 	$tree = array(
-		'php'  => array(),
-		'json' => array(),
-		'js'   => array(),
+		'php'      => array(),
+		'php_more' => array(),
+		'json'     => array(),
+		'js'       => array(),
 	);
 	if ( '' === $plugin_dir || ! is_dir( $plugin_dir ) ) {
 		$store['tree'][ $plugin_dir ] = $tree;
@@ -199,9 +209,11 @@ function tsosi_profile_scan_plugin_tree( $plugin_dir ) {
 		unset( $e );
 	}
 
-	$tree['php']  = tsosi_profile_sort_and_cap_files( $tree['php'], $plugin_dir, TSOSI_PROFILE_MAX_FILES );
-	$tree['json'] = tsosi_profile_sort_and_cap_files( $tree['json'], $plugin_dir, TSOSI_PROFILE_MAX_BLOCK_JSON );
-	$tree['js']   = tsosi_profile_sort_and_cap_files( $tree['js'], $plugin_dir, TSOSI_PROFILE_MAX_JS_FILES );
+	$sorted_php       = tsosi_profile_sort_and_cap_files( $tree['php'], $plugin_dir, PHP_INT_MAX );
+	$tree['php']      = array_slice( $sorted_php, 0, TSOSI_PROFILE_MAX_FILES );
+	$tree['php_more'] = array_slice( $sorted_php, TSOSI_PROFILE_MAX_FILES, TSOSI_PROFILE_MORE_FILES );
+	$tree['json']     = tsosi_profile_sort_and_cap_files( $tree['json'], $plugin_dir, TSOSI_PROFILE_MAX_BLOCK_JSON );
+	$tree['js']       = tsosi_profile_sort_and_cap_files( $tree['js'], $plugin_dir, TSOSI_PROFILE_MAX_JS_FILES );
 
 	$store['tree'][ $plugin_dir ] = $tree;
 	return $tree;
@@ -285,6 +297,11 @@ function tsosi_profile_block_name_from_json_path( $path ) {
 	$content = tsosi_profile_read_file( $path );
 	if ( '' === $content ) {
 		return '';
+	}
+	// The manifest's own top-level "name" wins over any nested "name" that comes earlier in the file.
+	$manifest = json_decode( $content, true );
+	if ( is_array( $manifest ) && isset( $manifest['name'] ) && is_string( $manifest['name'] ) && 1 === preg_match( '/^[a-z0-9\/_-]+$/i', $manifest['name'] ) ) {
+		return sanitize_text_field( $manifest['name'] );
 	}
 	if ( preg_match( '/"name"\s*:\s*"([a-z0-9\/_-]+)"/i', $content, $match ) ) {
 		return sanitize_text_field( (string) $match[1] );
@@ -519,43 +536,115 @@ function tsosi_discover_plugin_shortcodes( $plugin_file ) {
 		if ( '' === $content ) {
 			continue;
 		}
-		if ( false !== stripos( $content, 'add_shortcode' ) ) {
-			// Literal tag, or a class/global constant that holds the tag.
-			$consts = tsosi_usage_file_consts( $content );
-			foreach ( tsosi_usage_first_arg( $content, 'add_shortcode', $consts ) as $tag ) {
-				$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
-			}
-			// Handles shortcodes registered inside a loop over an array of tags.
-			if ( preg_match_all( '/add_shortcode\s*\(\s*\$([A-Za-z_][A-Za-z0-9_]*)/', $content, $vars ) ) {
-				foreach ( array_unique( $vars[1] ) as $var ) {
-					if ( preg_match_all( '/foreach\s*\(\s*(?:array\s*\(|\[)([^\)\]]{0,600})[\)\]]\s+as\s+(?:\$[A-Za-z_][A-Za-z0-9_]*\s*=>\s*)?\$' . preg_quote( $var, '/' ) . '\b/', $content, $loops ) ) {
-						foreach ( $loops[1] as $list ) {
-							if ( preg_match_all( '/[\'"]([a-z0-9_-]+)[\'"]/i', $list, $strings ) ) {
-								foreach ( $strings[1] as $tag ) {
-									$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
-								}
+		$tags = array_merge( $tags, tsosi_profile_shortcodes_from_source( $content ) );
+	}
+
+	// An active plugin is completed from the shortcodes registered in memory; an inactive one
+	// has only its source, so also read the files the cap left out and the tails of the big ones.
+	if ( ! tsosi_is_plugin_active_file( $plugin_file ) ) {
+		$tags = array_merge( $tags, tsosi_profile_shortcodes_beyond_cap( $plugin_file, $files ) );
+	}
+
+	$tags = array_values( array_unique( array_filter( $tags ) ) );
+	sort( $tags );
+	return $tags;
+}
+
+/**
+ * Shortcode tags registered in one (comment-stripped) PHP source.
+ *
+ * @param string $content PHP source without comments.
+ * @return string[]
+ */
+function tsosi_profile_shortcodes_from_source( $content ) {
+	$tags = array();
+	if ( false !== stripos( $content, 'add_shortcode' ) ) {
+		// Literal tag, or a class/global constant that holds the tag.
+		$consts = tsosi_usage_file_consts( $content );
+		foreach ( tsosi_usage_first_arg( $content, 'add_shortcode', $consts ) as $tag ) {
+			$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
+		}
+		// Handles shortcodes registered inside a loop over an array of tags.
+		if ( preg_match_all( '/add_shortcode\s*\(\s*\$([A-Za-z_][A-Za-z0-9_]*)/', $content, $vars ) ) {
+			foreach ( array_unique( $vars[1] ) as $var ) {
+				// Loop over a variable that holds a plain list of strings, assigned once in this file.
+				if ( preg_match_all( '/foreach\s*\(\s*\$([A-Za-z_][A-Za-z0-9_]*)\s+as\s+(?:\$[A-Za-z_][A-Za-z0-9_]*\s*=>\s*)?\$' . preg_quote( $var, '/' ) . '\b/', $content, $list_vars ) ) {
+					foreach ( array_unique( $list_vars[1] ) as $list_var ) {
+						$assign = '/\$' . preg_quote( $list_var, '/' ) . '\s*=\s*(?:array\s*\(|\[)([^\)\]]{0,600})[\)\]]\s*;/';
+						if ( 1 !== preg_match_all( $assign, $content, $assigned ) || 1 !== preg_match_all( '/\$' . preg_quote( $list_var, '/' ) . '\s*(?:\.?=)(?!=)/', $content ) ) {
+							continue;
+						}
+						if ( false !== strpos( $assigned[1][0], '=>' ) || ! preg_match_all( '/[\'"]([a-z0-9_-]+)[\'"]/i', $assigned[1][0], $strings ) ) {
+							continue;
+						}
+						foreach ( $strings[1] as $tag ) {
+							$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
+						}
+					}
+				}
+				if ( preg_match_all( '/foreach\s*\(\s*(?:array\s*\(|\[)([^\)\]]{0,600})[\)\]]\s+as\s+(?:\$[A-Za-z_][A-Za-z0-9_]*\s*=>\s*)?\$' . preg_quote( $var, '/' ) . '\b/', $content, $loops ) ) {
+					foreach ( $loops[1] as $list ) {
+						if ( preg_match_all( '/[\'"]([a-z0-9_-]+)[\'"]/i', $list, $strings ) ) {
+							foreach ( $strings[1] as $tag ) {
+								$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
 							}
 						}
 					}
 				}
 			}
 		}
-		// WPBakery: vc_map( array( 'base' => 'tag', ... ) ) registers a shortcode.
-		if ( false !== strpos( $content, 'vc_map' ) && preg_match_all( "/['\"]base['\"]\s*=>\s*['\"]([a-z0-9_-]+)['\"]/i", $content, $matches ) ) {
-			foreach ( $matches[1] as $tag ) {
-				$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
-			}
+	}
+	// WPBakery: vc_map( array( 'base' => 'tag', ... ) ) registers a shortcode.
+	if ( false !== strpos( $content, 'vc_map' ) && preg_match_all( "/['\"]base['\"]\s*=>\s*['\"]([a-z0-9_-]+)['\"]/i", $content, $matches ) ) {
+		foreach ( $matches[1] as $tag ) {
+			$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
 		}
-		// Divi: modules are stored as shortcodes named after $this->slug.
-		if ( false !== strpos( $content, 'ET_Builder_Module' ) && preg_match_all( "/\\\$this->slug\s*=\s*['\"]([a-z0-9_-]+)['\"]/i", $content, $matches ) ) {
-			foreach ( $matches[1] as $tag ) {
-				$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
-			}
+	}
+	// Divi: modules are stored as shortcodes named after $this->slug.
+	if ( false !== strpos( $content, 'ET_Builder_Module' ) && preg_match_all( "/\\\$this->slug\s*=\s*['\"]([a-z0-9_-]+)['\"]/i", $content, $matches ) ) {
+		foreach ( $matches[1] as $tag ) {
+			$tags[] = tsosi_sanitize_shortcode_tag( (string) $tag );
+		}
+	}
+	return $tags;
+}
+
+/**
+ * Shortcode tags of an inactive plugin found in files the normal profile does not read:
+ * files past the file cap and files bigger than the per-file size cap.
+ *
+ * Each file is read raw first and only parsed when it mentions a registration.
+ *
+ * @param string   $plugin_file Plugin basename.
+ * @param string[] $read_files  Files the normal profile already reads.
+ * @return string[]
+ */
+function tsosi_profile_shortcodes_beyond_cap( $plugin_file, $read_files ) {
+	if ( '' === tsosi_get_plugin_folder_raw( $plugin_file ) ) {
+		return array();
+	}
+	$tree       = tsosi_profile_scan_plugin_tree( tsosi_get_plugin_dir( $plugin_file ) );
+	$candidates = isset( $tree['php_more'] ) ? (array) $tree['php_more'] : array();
+	foreach ( (array) $read_files as $path ) {
+		$size = filesize( $path );
+		if ( false !== $size && $size > TSOSI_PROFILE_MAX_FILE_BYTES ) {
+			$candidates[] = $path;
 		}
 	}
 
-	$tags = array_values( array_unique( array_filter( $tags ) ) );
-	sort( $tags );
+	$tags = array();
+	foreach ( $candidates as $path ) {
+		$size = is_readable( $path ) ? filesize( $path ) : false;
+		if ( false === $size || $size > TSOSI_PROFILE_MORE_FILE_BYTES ) {
+			continue;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- bounded admin scan.
+		$raw = (string) file_get_contents( $path );
+		if ( false === stripos( $raw, 'add_shortcode' ) && false === strpos( $raw, 'vc_map' ) && false === strpos( $raw, 'ET_Builder_Module' ) ) {
+			continue;
+		}
+		$tags = array_merge( $tags, tsosi_profile_shortcodes_from_source( tsosi_profile_strip_php_comments( $raw ) ) );
+	}
 	return $tags;
 }
 

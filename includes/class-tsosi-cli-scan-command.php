@@ -49,12 +49,12 @@ class TSOSI_CLI_Scan_Command {
 		if ( ! empty( $assoc_args['shortcode'] ) ) {
 			$query = array(
 				'mode'      => 'shortcode',
-				'shortcode' => tsosi_sanitize_shortcode_tag( (string) $assoc_args['shortcode'] ),
+				'shortcode' => tsosi_shortcode_tag_from_input( (string) $assoc_args['shortcode'] ),
 			);
 		} elseif ( ! empty( $assoc_args['block'] ) ) {
 			$query = array(
 				'mode'  => 'block',
-				'block' => tsosi_sanitize_block_name( (string) $assoc_args['block'] ),
+				'block' => tsosi_block_name_from_input( (string) $assoc_args['block'] ),
 			);
 		} elseif ( isset( $assoc_args['theme'] ) ) {
 			$stylesheet = is_string( $assoc_args['theme'] ) ? $assoc_args['theme'] : '';

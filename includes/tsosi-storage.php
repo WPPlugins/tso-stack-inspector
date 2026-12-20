@@ -317,6 +317,42 @@ function tsosi_sanitize_shortcode_tag( $tag ) {
 }
 
 /**
+ * Shortcode tag from something a person typed: "[gallery ids=1]", "[/gallery]" or "gallery".
+ *
+ * Reads the tag up to the first space, bracket, slash or "=" instead of gluing the whole text
+ * together (which turned "[my_tag id=1]" into the tag "my_tagid1" and found nothing).
+ *
+ * @param string $input Raw text.
+ * @return string Clean tag, '' when there is none.
+ */
+function tsosi_shortcode_tag_from_input( $input ) {
+	$input = ltrim( trim( (string) $input ), '[/ ' );
+	if ( 1 === preg_match( '/^[A-Za-z0-9_-]+/', $input, $match ) ) {
+		return tsosi_sanitize_shortcode_tag( $match[0] );
+	}
+	return '';
+}
+
+/**
+ * Block name from something a person typed: "acme/hero", "wp:acme/hero" or "<!-- wp:acme/hero {"a":1} -->".
+ *
+ * Reads the name after an optional comment opener and "wp:" up to the first character that
+ * cannot belong to it, instead of gluing the whole text together.
+ *
+ * @param string $input Raw text.
+ * @return string Clean block name, '' when there is none.
+ */
+function tsosi_block_name_from_input( $input ) {
+	$input = strtolower( trim( (string) $input ) );
+	$input = preg_replace( '/^<!--\s*\/?\s*/', '', $input );
+	$input = is_string( $input ) ? preg_replace( '/^\/?wp:/', '', ltrim( $input, '/ ' ) ) : '';
+	if ( is_string( $input ) && 1 === preg_match( '/^[a-z0-9][a-z0-9_\/-]*/', $input, $match ) ) {
+		return tsosi_sanitize_block_name( $match[0] );
+	}
+	return '';
+}
+
+/**
  * Sanitize a block name (namespace/block).
  *
  * @param string $name Block name.

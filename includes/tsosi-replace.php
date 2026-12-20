@@ -62,7 +62,7 @@ function tsosi_replace_shortcode_in_content( $content, $from, $to ) {
 	// Closing tags: [/from].
 	$content = preg_replace( '/\[\/' . $from_q . '\]/i', '[/' . $to_q . ']', $content );
 	// Opening / self-closing: [from ...] or [from].
-	$content = preg_replace( '/\[' . $from_q . '(\s|\]|\/)/i', '[' . $to_q . '$1', $content );
+	$content = preg_replace( '/\[' . $from_q . '(\s|\]|\/|=)/i', '[' . $to_q . '$1', $content );
 
 	return is_string( $content ) ? $content : '';
 }
@@ -83,6 +83,10 @@ function tsosi_replace_block_in_content( $content, $from, $to ) {
 	}
 
 	$from_q = preg_quote( $from, '/' );
+	// Core blocks are stored without their namespace ("wp:paragraph"), so "core/paragraph" must match both forms.
+	if ( 0 === strpos( $from, 'core/' ) ) {
+		$from_q = '(?:core\/)?' . preg_quote( substr( $from, 5 ), '/' );
+	}
 	// <!-- wp:old/name ... --> and <!-- /wp:old/name -->
 	$content = preg_replace( '/(<!--\s*\/?wp:)' . $from_q . '([\s{])/i', '${1}' . $to . '${2}', $content );
 	$content = preg_replace( '/(<!--\s*\/?wp:)' . $from_q . '(\s*\/?-->)/i', '${1}' . $to . '${2}', $content );
@@ -240,7 +244,8 @@ function tsosi_replace_find_candidate_ids( $kind, $from, $limit = 500 ) {
 		return array();
 	}
 
-	$like_needle = 'block' === $kind ? $from : '[' . $from;
+	// Core blocks are stored without their "core/" namespace, so search for the bare name.
+	$like_needle = 'block' === $kind ? ( 0 === strpos( $from, 'core/' ) ? substr( $from, 5 ) : $from ) : '[' . $from;
 	$like        = '%' . $wpdb->esc_like( $like_needle ) . '%';
 	$index_map   = ( 'shortcode' === $kind ) ? tsosi_replace_index_content_map() : null;
 	$matched     = array();
@@ -304,11 +309,11 @@ function tsosi_replace_preview( $kind, $from, $to ) {
 		return new WP_Error( 'tsosi_replace_kind', __( 'Invalid replace type.', 'tso-stack-inspector' ) );
 	}
 	if ( 'shortcode' === $kind ) {
-		$from = tsosi_sanitize_shortcode_tag( $from );
-		$to   = tsosi_sanitize_shortcode_tag( $to );
+		$from = tsosi_shortcode_tag_from_input( $from );
+		$to   = tsosi_shortcode_tag_from_input( $to );
 	} else {
-		$from = tsosi_sanitize_block_name( $from );
-		$to   = tsosi_sanitize_block_name( $to );
+		$from = tsosi_block_name_from_input( $from );
+		$to   = tsosi_block_name_from_input( $to );
 	}
 	if ( '' === $from || '' === $to ) {
 		return new WP_Error( 'tsosi_replace_empty', __( 'Enter both find and replace values.', 'tso-stack-inspector' ) );

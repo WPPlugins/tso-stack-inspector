@@ -615,12 +615,12 @@ function tsosi_ajax_scan_start() {
 			wp_send_json_error( array( 'message' => __( 'Select a plugin.', 'tso-stack-inspector' ) ) );
 		}
 	} elseif ( 'shortcode' === $mode ) {
-		$query['shortcode'] = tsosi_sanitize_shortcode_tag( tsosi_get_ajax_post_text( 'shortcode' ) );
+		$query['shortcode'] = tsosi_shortcode_tag_from_input( tsosi_get_ajax_post_text( 'shortcode' ) );
 		if ( '' === $query['shortcode'] ) {
 			wp_send_json_error( array( 'message' => __( 'Enter a shortcode tag.', 'tso-stack-inspector' ) ) );
 		}
 	} elseif ( 'block' === $mode ) {
-		$query['block'] = tsosi_sanitize_block_name( tsosi_get_ajax_post_text( 'block' ) );
+		$query['block'] = tsosi_block_name_from_input( tsosi_get_ajax_post_text( 'block' ) );
 		if ( '' === $query['block'] ) {
 			wp_send_json_error( array( 'message' => __( 'Enter a block name.', 'tso-stack-inspector' ) ) );
 		}

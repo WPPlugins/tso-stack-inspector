@@ -1056,7 +1056,17 @@ function tsosi_usage_frontend_urls() {
 	 * @param string[] $urls Absolute URLs of this site.
 	 */
 	$urls = apply_filters( 'tsosi_usage_frontend_urls', $urls );
-	return array_values( array_unique( array_filter( array_map( 'strval', (array) $urls ) ) ) );
+	$urls = array_values( array_unique( array_filter( array_map( 'strval', (array) $urls ) ) ) );
+	// A filter must not turn this scan into a request to another host: keep this site's own pages only.
+	return array_values(
+		array_filter(
+			$urls,
+			static function ( $url ) {
+				$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+				return tsosi_usage_is_site_host( preg_replace( '/^www\./', '', strtolower( $host ) ) );
+			}
+		)
+	);
 }
 
 /**
@@ -1085,10 +1095,11 @@ function tsosi_usage_frontend_read( $urls, $budget ) {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'     => 6,
-				'redirection' => 3,
-				'user-agent'  => 'TSO-Stack-Inspector/' . TSOSI_VERSION,
-				'headers'     => array( 'Cache-Control' => 'no-cache' ),
+				'timeout'             => 6,
+				'redirection'         => 3,
+				'limit_response_size' => 400000,
+				'user-agent'          => 'TSO-Stack-Inspector/' . TSOSI_VERSION,
+				'headers'             => array( 'Cache-Control' => 'no-cache' ),
 			)
 		);
 		if ( is_wp_error( $response ) ) {
@@ -1259,9 +1270,10 @@ function tsosi_usage_endpoint_fetch( $url ) {
 	$response = wp_remote_get(
 		$url,
 		array(
-			'timeout'     => 5,
-			'redirection' => 2,
-			'user-agent'  => 'TSO-Stack-Inspector/' . TSOSI_VERSION,
+			'timeout'             => 5,
+			'redirection'         => 2,
+			'limit_response_size' => 200000,
+			'user-agent'          => 'TSO-Stack-Inspector/' . TSOSI_VERSION,
 		)
 	);
 	if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {

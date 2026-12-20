@@ -27,6 +27,7 @@ function tsosi_uninstall_cleanup_site() {
 	delete_transient( 'tso_stack_inspector_plugin_profile_part' );
 	delete_transient( 'tso_stack_inspector_front_missing' );
 	delete_transient( 'tso_stack_inspector_uploads_gc' );
+	delete_transient( 'tso_stack_inspector_list_gen' );
 
 	global $wpdb;
 
@@ -60,6 +61,21 @@ function tsosi_uninstall_cleanup_site() {
 			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
 			$tsosi_cache_like,
 			$tsosi_cache_timeout_like
+		)
+	);
+
+	$tsosi_list_like         = '_transient_' . $wpdb->esc_like( 'tso_stack_inspector_ids_' ) . '%';
+	$tsosi_list_timeout_like = '_transient_timeout_' . $wpdb->esc_like( 'tso_stack_inspector_ids_' ) . '%';
+	$tsosi_mod_like          = '_transient_' . $wpdb->esc_like( 'tso_stack_inspector_maxmod_' ) . '%';
+	$tsosi_mod_timeout_like  = '_transient_timeout_' . $wpdb->esc_like( 'tso_stack_inspector_maxmod_' ) . '%';
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall: remove post-list and last-modified cache transients.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
+			$tsosi_list_like,
+			$tsosi_list_timeout_like,
+			$tsosi_mod_like,
+			$tsosi_mod_timeout_like
 		)
 	);
 

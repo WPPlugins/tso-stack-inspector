@@ -904,7 +904,9 @@ function tsosi_scan_drop_shortcodes_owned_elsewhere( $shortcodes, $plugin_file )
 	$kept = array();
 	foreach ( $shortcodes as $tag ) {
 		$tag = (string) $tag;
-		if ( isset( $shortcode_tags[ $tag ] ) && ! tsosi_profile_callback_in_dir( $shortcode_tags[ $tag ], $dir ) ) {
+		// Dropped only when the callback's file is known and lies outside this plugin; a callback
+		// whose file cannot be resolved says nothing, so the tag stays in the scan.
+		if ( isset( $shortcode_tags[ $tag ] ) && '' !== tsosi_usage_callback_file( $shortcode_tags[ $tag ] ) && ! tsosi_profile_callback_in_dir( $shortcode_tags[ $tag ], $dir ) ) {
 			continue;
 		}
 		$kept[] = $tag;
@@ -1052,6 +1054,9 @@ function tsosi_scan_dedupe_results( $results ) {
 			'|',
 			array(
 				isset( $row['source_type'] ) ? (string) $row['source_type'] : '',
+				// Two posts can share a title: tell them apart by ID and type so neither is dropped.
+				isset( $row['object_id'] ) ? (string) $row['object_id'] : '',
+				isset( $row['object_subtype'] ) ? (string) $row['object_subtype'] : '',
 				isset( $row['object_label'] ) ? (string) $row['object_label'] : '',
 				isset( $row['match_type'] ) ? (string) $row['match_type'] : '',
 				isset( $row['match_value'] ) ? (string) $row['match_value'] : '',
@@ -2042,7 +2047,9 @@ function tsosi_scan_blob_for_blocks( $blob, $blocks ) {
  */
 function tsosi_scan_meta_key_matches_prefix( $meta_key, $prefix ) {
 	$meta_key = sanitize_key( (string) $meta_key );
-	$prefix   = sanitize_key( (string) $prefix );
+	// The key is compared without its leading underscores, so the prefix must be too
+	// (a curated prefix such as "_require_file_renaming" could never match otherwise).
+	$prefix = ltrim( sanitize_key( (string) $prefix ), '_' );
 	if ( '' === $meta_key || '' === $prefix ) {
 		return false;
 	}

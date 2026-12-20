@@ -1214,3 +1214,13 @@ html[data-tsosi-theme="night"] .tsosi-wrap .tsosi-compare-table thead th { backg
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* --- Hide third-party admin notices on the Stack Inspector screen only (own body class).
+ * This plugin's own .inline notices stay visible. --- */
+body.tso-plugins_page_tso-stack-inspector .notice:not(.inline),
+body.tso-plugins_page_tso-stack-inspector .update-nag,
+body.tso-plugins_page_tso-stack-inspector .updated:not(.inline),
+body.tso-plugins_page_tso-stack-inspector .error:not(.inline),
+body.tso-plugins_page_tso-stack-inspector div[class*="notice"]:not(.inline) {
+	display: none !important;
+}

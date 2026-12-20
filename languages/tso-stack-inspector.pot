@@ -1875,10 +1875,6 @@ msgstr ""
 msgid "Open inspector"
 msgstr ""
 
-#: includes/tsosi-support.php:110
-msgid "Blog"
-msgstr ""
-
 #: includes/tsosi-support.php:122
 msgid "Donate"
 msgstr ""
@@ -2106,10 +2102,6 @@ msgstr ""
 msgid "Widget / shortcode — no admin settings page."
 msgstr ""
 
-#: includes/tsosi-admin.php
-msgid "Theme — customize in Appearance."
-msgstr ""
-
 #: includes/tsosi-tso-plugins-menu.php
 msgid "Visit tusoporteonline.es/blog"
 msgstr ""
@@ -2204,12 +2196,6 @@ msgid ""
 "sports sites."
 msgstr ""
 
-#: includes/tsosi-tso-plugins-menu.php
-msgid ""
-"The Tu Soporte Online blog theme. Customize layout and branding under "
-"Appearance."
-msgstr ""
-
 #: includes/tsosi-admin.php:101
 msgid "Unknown language."
 msgstr ""
@@ -2293,4 +2279,19 @@ msgstr ""
 #: includes/tsosi-admin-features.php:239
 msgctxt "Post status"
 msgid "Inherit"
+msgstr ""
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Installed"
+msgstr ""
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid "Preview"
+msgstr ""
+
+#: includes/tsosi-tso-plugins-menu.php
+msgid ""
+"A blog and small-business theme for freelancers and local businesses, with "
+"blog layouts, page templates, block patterns and color modes. No page "
+"builder needed."
 msgstr ""

@@ -314,19 +314,37 @@ function tsosi_load_mo_for_locale( $locale ) {
 }
 
 /**
+ * Site language from Settings > General (WPLANG), or '' when that language is English.
+ *
+ * An empty WPLANG value means en_US.
+ *
+ * @return string Locale such as ca, es_ES or fr_FR, or '' for English.
+ */
+function tsosi_get_site_catalog_locale() {
+	$locale = get_option( 'WPLANG' );
+	$locale = is_string( $locale ) ? $locale : '';
+	if ( '' === $locale ) {
+		$locale = 'en_US';
+	}
+	$locale = tsosi_normalize_ui_locale( $locale );
+	return tsosi_is_english_locale( $locale ) ? '' : $locale;
+}
+
+/**
  * Load the catalog for this request.
  *
  * Unloads first so a catalog WordPress already loaded (the site language) cannot
  * stay merged on top of the language the user chose. Uses load_textdomain() only,
  * never load_plugin_textdomain(). English source strings need no file.
  *
+ * @param bool $force Reload even when this locale was already loaded.
  * @return void
  */
-function tsosi_load_textdomain() {
+function tsosi_load_textdomain( $force = false ) {
 	static $loaded_locale = null;
 
 	$locale = tsosi_current_catalog_locale();
-	if ( $loaded_locale === $locale ) {
+	if ( ! $force && $loaded_locale === $locale ) {
 		return;
 	}
 

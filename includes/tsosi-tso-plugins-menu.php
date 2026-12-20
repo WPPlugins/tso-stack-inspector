@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Highest version wins the late claim of `toplevel_page_tso-plugins`.
  */
 if ( ! defined( 'TSOSI_TSO_PLUGINS_HUB_VERSION' ) ) {
-	define( 'TSOSI_TSO_PLUGINS_HUB_VERSION', 3 );
+	define( 'TSOSI_TSO_PLUGINS_HUB_VERSION', 4 );
 }
 
 /**
@@ -58,13 +58,14 @@ function tsosi_admin_page_url( $args = array() ) {
 /**
  * Shared parent menu icon: PC mouse matching Tu Soporte Online logo.
  *
- * Full 20×20 viewBox (dashicon weight). Identical data-URI across TSO plugins.
+ * Full 20×20 viewBox (dashicon weight). White fill so the first paint matches
+ * the other WordPress top-level icons; svg-painter.js still recolors later.
  * Precomputed data-URI avoids runtime base64_encode() (PHPCS discourages it).
  *
  * @return string Data-URI for add_menu_page.
  */
 function tsosi_tso_plugins_menu_icon() {
-	return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PHBhdGggZmlsbD0iYmxhY2siIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwIC41QzYuMi41IDMuMiAzLjMgMy4yIDYuOHY1LjRjMCAzLjUgMyA2LjMgNi44IDYuM3M2LjgtMi44IDYuOC02LjNWNi44QzE2LjggMy4zIDEzLjguNSAxMCAuNXpNOS4xIDIuMmgxLjh2NS4ySDkuMVYyLjJ6bS00LjYgNi4zaDExdjEuMTVoLTExVjguNXoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTAgMTguNmMxLjM1LjQ1IDIuOS4xNSAzLjgtLjg1Ii8+PC9zdmc+';
+	return 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PHBhdGggZmlsbD0id2hpdGUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTEwIC41QzYuMi41IDMuMiAzLjMgMy4yIDYuOHY1LjRjMCAzLjUgMyA2LjMgNi44IDYuM3M2LjgtMi44IDYuOC02LjNWNi44QzE2LjggMy4zIDEzLjguNSAxMCAuNXpNOS4xIDIuMmgxLjh2NS4ySDkuMVYyLjJ6bS00LjYgNi4zaDExdjEuMTVoLTExVjguNXoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNMTAgMTguNmMxLjM1LjQ1IDIuOS4xNSAzLjgtLjg1Ii8+PC9zdmc+';
 }
 
 /**
@@ -76,6 +77,10 @@ function tsosi_tso_plugins_menu_icon() {
  * @return void
  */
 function tsosi_ensure_tso_plugins_parent() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
 	if ( ! empty( $GLOBALS['admin_page_hooks']['tso-plugins'] ) ) {
 		return;
 	}
@@ -95,6 +100,17 @@ function tsosi_ensure_tso_plugins_parent() {
 }
 
 /**
+ * Hub submenu title: neutral grey mouse icon + label (no CSS needed).
+ *
+ * @return string Trusted HTML for the menu title.
+ */
+function tsosi_hub_menu_title_with_icon() {
+	$icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23a7aaad' fill-rule='evenodd' d='M10 .5C6.2.5 3.2 3.3 3.2 6.8v5.4c0 3.5 3 6.3 6.8 6.3s6.8-2.8 6.8-6.3V6.8C16.8 3.3 13.8.5 10 .5zM9.1 2.2h1.8v5.2H9.1V2.2zm-4.6 6.3h11v1.15h-11V8.5z'/%3E%3Cpath fill='none' stroke='%23a7aaad' stroke-width='1.4' stroke-linecap='round' d='M10 18.6c1.35.45 2.9.15 3.8-.85'/%3E%3C/svg%3E";
+
+	return '<img src="' . esc_attr( $icon ) . '" alt="" width="16" height="16" style="vertical-align:text-bottom;margin-right:6px"> ' . esc_html__( 'More plugins', 'tso-stack-inspector' );
+}
+
+/**
  * Rename the auto first submenu row to the hub label (EN source / CA catalog).
  *
  * @return void
@@ -109,7 +125,7 @@ function tsosi_rename_tso_plugins_hub_submenu() {
 	foreach ( $submenu['tso-plugins'] as $index => $item ) {
 		if ( isset( $item[2] ) && 'tso-plugins' === $item[2] ) {
 			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Intentional hub submenu label.
-			$submenu['tso-plugins'][ $index ][0] = __( 'More plugins', 'tso-stack-inspector' );
+			$submenu['tso-plugins'][ $index ][0] = tsosi_hub_menu_title_with_icon();
 			break;
 		}
 	}
@@ -227,18 +243,33 @@ add_action( 'admin_menu', 'tsosi_claim_tso_plugins_hub', 999 );
 add_action( 'admin_menu', 'tsosi_pin_tso_plugins_menu_position', 9999 );
 
 /**
+ * Submenu title with a small icon in front of the plugin name (no CSS needed).
+ *
+ * @return string Trusted HTML for the menu title.
+ */
+function tsosi_menu_title_with_icon() {
+	$icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.5' y='2' width='15' height='4' rx='1' fill='%230891b2'/%3E%3Crect x='2.5' y='8' width='15' height='4' rx='1' fill='%230e7490'/%3E%3Crect x='2.5' y='14' width='15' height='4' rx='1' fill='%23155e75'/%3E%3C/svg%3E";
+
+	return '<img src="' . esc_attr( $icon ) . '" alt="" width="16" height="16" style="vertical-align:text-bottom;margin-right:6px"> ' . esc_html__( 'Stack Inspector', 'tso-stack-inspector' );
+}
+
+/**
  * Register Stack Inspector under TSO Plugins (no Tools dual link).
  *
  * @return void
  */
 function tsosi_admin_register_menu() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
 	tsosi_ensure_tso_plugins_parent();
 	tsosi_rename_tso_plugins_hub_submenu();
 
 	add_submenu_page(
 		'tso-plugins',
 		__( 'TSO Stack Inspector', 'tso-stack-inspector' ),
-		__( 'Stack Inspector', 'tso-stack-inspector' ),
+		tsosi_menu_title_with_icon(),
 		'manage_options',
 		'tso-stack-inspector',
 		'tsosi_admin_render_page',
@@ -294,11 +325,16 @@ function tsosi_redirect_legacy_admin_urls() {
 add_action( 'admin_menu', 'tsosi_redirect_legacy_admin_urls', 0 );
 
 /**
- * Enqueue menu marks + hub styles on every admin screen (menu is global).
+ * Enqueue the hub styles on the TSO Plugins hub screen only.
  *
+ * @param string $hook_suffix Current admin page hook.
  * @return void
  */
-function tsosi_enqueue_tso_plugins_menu_style() {
+function tsosi_enqueue_tso_plugins_menu_style( $hook_suffix ) {
+	if ( 'toplevel_page_tso-plugins' !== $hook_suffix ) {
+		return;
+	}
+
 	$css = TSOSI_PATH . 'assets/css/tsosi-tso-plugins-menu.css';
 	$ver = is_readable( $css ) ? TSOSI_VERSION . '.' . (string) filemtime( $css ) : TSOSI_VERSION;
 	wp_enqueue_style(
@@ -308,7 +344,7 @@ function tsosi_enqueue_tso_plugins_menu_style() {
 		$ver
 	);
 }
-add_action( 'admin_enqueue_scripts', 'tsosi_enqueue_tso_plugins_menu_style' );
+add_action( 'admin_enqueue_scripts', 'tsosi_enqueue_tso_plugins_menu_style', 10, 1 );
 
 /**
  * Shared Ko-fi donation URL (same as other TSO .org plugins).
@@ -381,6 +417,48 @@ function tsosi_tso_plugins_activate_url( $plugin_file ) {
 }
 
 /**
+ * Hub status for a theme slug: active, inactive, or missing.
+ *
+ * @param string $slug Theme directory slug.
+ * @return string active|inactive|missing
+ */
+function tsosi_tso_plugins_hub_theme_status( $slug ) {
+	$slug = sanitize_key( $slug );
+	if ( '' === $slug ) {
+		return 'missing';
+	}
+
+	if ( get_stylesheet() === $slug || get_template() === $slug ) {
+		return 'active';
+	}
+
+	if ( wp_get_theme( $slug )->exists() ) {
+		return 'inactive';
+	}
+
+	return 'missing';
+}
+
+/**
+ * Open/preview URL for an installed theme (Customizer, or Themes screen without the capability).
+ *
+ * @param string $slug   Theme directory slug.
+ * @param string $status Hub status: active or inactive.
+ * @return string
+ */
+function tsosi_tso_plugins_theme_open_url( $slug, $status ) {
+	if ( ! current_user_can( 'customize' ) ) {
+		return admin_url( 'themes.php' );
+	}
+
+	if ( 'active' === $status ) {
+		return admin_url( 'customize.php' );
+	}
+
+	return admin_url( 'customize.php?theme=' . rawurlencode( $slug ) );
+}
+
+/**
  * Promo hub: branded catalog (.org six + non-.org secondary).
  *
  * Reference .org implementation. Bound via add_menu_page and/or late claim
@@ -433,9 +511,20 @@ function tsosi_render_tso_plugins_hub() {
 			<ul class="tsosi-hub-list">
 				<?php foreach ( $org_plugins as $plugin ) : ?>
 					<?php
-					$org_url       = 'https://wordpress.org/plugins/' . $plugin['slug'] . '/';
-					$installer_url = tsosi_tso_plugins_installer_url( $plugin['slug'] );
-					$status        = tsosi_tso_plugins_hub_status( isset( $plugin['file'] ) ? $plugin['file'] : '' );
+					$is_theme = isset( $plugin['type'] ) && 'theme' === $plugin['type'];
+					$open_url = isset( $plugin['open_url'] ) ? $plugin['open_url'] : '';
+					if ( $is_theme ) {
+						$org_url       = 'https://wordpress.org/themes/' . $plugin['slug'] . '/';
+						$installer_url = admin_url( 'theme-install.php?search=' . rawurlencode( $plugin['slug'] ) );
+						$status        = tsosi_tso_plugins_hub_theme_status( $plugin['slug'] );
+						if ( 'missing' !== $status ) {
+							$open_url = tsosi_tso_plugins_theme_open_url( $plugin['slug'], $status );
+						}
+					} else {
+						$org_url       = 'https://wordpress.org/plugins/' . $plugin['slug'] . '/';
+						$installer_url = tsosi_tso_plugins_installer_url( $plugin['slug'] );
+						$status        = tsosi_tso_plugins_hub_status( isset( $plugin['file'] ) ? $plugin['file'] : '' );
+					}
 					?>
 					<li class="tsosi-hub-item">
 						<div class="tsosi-hub-item-main">
@@ -447,10 +536,15 @@ function tsosi_render_tso_plugins_hub() {
 						<span class="tsosi-hub-actions">
 							<?php if ( 'active' === $status ) : ?>
 								<span class="tsosi-hub-badge tsosi-hub-badge-active"><?php esc_html_e( 'Active', 'tso-stack-inspector' ); ?></span>
-								<a class="button button-secondary" href="<?php echo esc_url( $plugin['open_url'] ); ?>"><?php esc_html_e( 'Open', 'tso-stack-inspector' ); ?></a>
+								<a class="button button-secondary" href="<?php echo esc_url( $open_url ); ?>"><?php esc_html_e( 'Open', 'tso-stack-inspector' ); ?></a>
 							<?php elseif ( 'inactive' === $status ) : ?>
-								<span class="tsosi-hub-badge"><?php esc_html_e( 'Inactive', 'tso-stack-inspector' ); ?></span>
-								<a class="button button-primary" href="<?php echo esc_url( tsosi_tso_plugins_activate_url( $plugin['file'] ) ); ?>"><?php esc_html_e( 'Activate', 'tso-stack-inspector' ); ?></a>
+								<?php if ( $is_theme ) : ?>
+									<span class="tsosi-hub-badge"><?php esc_html_e( 'Installed', 'tso-stack-inspector' ); ?></span>
+									<a class="button button-primary" href="<?php echo esc_url( $open_url ); ?>"><?php esc_html_e( 'Preview', 'tso-stack-inspector' ); ?></a>
+								<?php else : ?>
+									<span class="tsosi-hub-badge"><?php esc_html_e( 'Inactive', 'tso-stack-inspector' ); ?></span>
+									<a class="button button-primary" href="<?php echo esc_url( tsosi_tso_plugins_activate_url( $plugin['file'] ) ); ?>"><?php esc_html_e( 'Activate', 'tso-stack-inspector' ); ?></a>
+								<?php endif; ?>
 							<?php else : ?>
 								<a class="button button-primary" href="<?php echo esc_url( $installer_url ); ?>"><?php esc_html_e( 'Install from your site', 'tso-stack-inspector' ); ?></a>
 								<a class="button button-secondary" href="<?php echo esc_url( $org_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View on WordPress.org', 'tso-stack-inspector' ); ?></a>
@@ -563,6 +657,14 @@ function tsosi_tso_plugins_hub_org_catalog() {
 			'file'     => 'tso-image-master/tso-image-master.php',
 			'open_url' => admin_url( 'admin.php?page=tso-image-master' ),
 		),
+		array(
+			'title'    => __( 'TSO Blog (theme)', 'tso-stack-inspector' ),
+			'summary'  => __( 'A blog and small-business theme for freelancers and local businesses, with blog layouts, page templates, block patterns and color modes. No page builder needed.', 'tso-stack-inspector' ),
+			'slug'     => 'tso-blog',
+			'type'     => 'theme',
+			'file'     => '',
+			'open_url' => '',
+		),
 	);
 }
 
@@ -602,13 +704,6 @@ function tsosi_tso_plugins_hub_other_catalog() {
 			'open_url'     => '',
 			'widgets_only' => true,
 			'note'         => __( 'Widget / shortcode — no admin settings page.', 'tso-stack-inspector' ),
-		),
-		array(
-			'title'    => __( 'TSO Blog (theme)', 'tso-stack-inspector' ),
-			'summary'  => __( 'The Tu Soporte Online blog theme. Customize layout and branding under Appearance.', 'tso-stack-inspector' ),
-			'file'     => '',
-			'open_url' => 'https://www.tusoporteonline.es/blog/',
-			'note'     => __( 'Theme — customize in Appearance.', 'tso-stack-inspector' ),
 		),
 	);
 }

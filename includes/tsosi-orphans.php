@@ -72,6 +72,23 @@ function tsosi_orphans_extract_shortcodes_from_blob( $blob ) {
 }
 
 /**
+ * Whether a block name is an old core name the block editor still converts on load.
+ *
+ * Content saved by early Gutenberg versions keeps "core-embed/youtube", "core/text",
+ * "core/cover-image" and "core/social-link-*" in its comments. They are not in the block registry
+ * any more, but the editor migrates them, so they are not leftovers of a removed plugin.
+ *
+ * @param string $name Block name.
+ * @return bool
+ */
+function tsosi_orphans_is_legacy_core_block( $name ) {
+	$name = tsosi_sanitize_block_name( $name );
+	return 0 === strpos( $name, 'core-embed/' )
+		|| 0 === strpos( $name, 'core/social-link-' )
+		|| in_array( $name, array( 'core/text', 'core/cover-image' ), true );
+}
+
+/**
  * Collect unique block names present in a content blob.
  *
  * @param string $blob Content.
@@ -80,6 +97,10 @@ function tsosi_orphans_extract_shortcodes_from_blob( $blob ) {
 function tsosi_orphans_extract_blocks_from_blob( $blob ) {
 	if ( ! is_string( $blob ) || '' === $blob ) {
 		return array();
+	}
+	// Builder meta and widgets keep block comments inside JSON, where "/" is written "\/".
+	if ( false !== strpos( $blob, '\\/' ) ) {
+		$blob = str_replace( '\\/', '/', $blob );
 	}
 	if ( ! preg_match_all( '/<!--\s*wp:([a-z0-9_-]+\/[a-z0-9_\/-]+)/i', $blob, $matches ) ) {
 		return array();
@@ -473,6 +494,9 @@ function tsosi_orphans_find() {
 	$orphan_blocks = array();
 	foreach ( $harvest['blocks'] as $name => $count ) {
 		if ( isset( $reg_blocks[ $name ] ) ) {
+			continue;
+		}
+		if ( tsosi_orphans_is_legacy_core_block( (string) $name ) ) {
 			continue;
 		}
 		// Ignore classic core aliases occasionally left as unregistered edge cases without slash handled earlier.

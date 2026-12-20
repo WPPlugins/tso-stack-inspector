@@ -6,7 +6,7 @@ Tags: shortcode, block, maintenance, gutenberg, uninstall
 Requires at least: 6.1
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,11 +93,12 @@ TSO Stack Inspector stores only:
 * A short index of recent completed scans in `wp_options` (`tso_stack_inspector_scan_history`)
 * Temporary scan job data in transients (auto-expire)
 * Optional site-index cache, scan-history JSON, and replace-backup JSON under `wp-content/uploads/tso-stack-inspector/` (local disk only; directory is denied via `.htaccess` / `web.config` + empty `index.html`; removed on uninstall when possible). One current site index is kept per user. History keeps the configured number of scans and drops repeated snapshots of the same matches. Files that nothing references anymore are deleted automatically.
+* Background scan queue in `wp_options` (`tso_stack_inspector_background_jobs`) and short-lived list caches in transients
 * Replace backup index in `wp_options` (`tso_stack_inspector_replace_backups`, ~48h retention). The backup file is deleted when that window ends.
 * A short list of your own public URLs that answered 404 when sampled, in a transient (one week)
 * The last read of your own public pages, as compressed JSON under `wp-content/uploads/tso-stack-inspector/` (reused for two minutes, then the file is deleted)
 
-No data is transmitted to external servers: the only requests the plugin makes go to your own site. Scans run only when an administrator starts them from TSO Plugins → Stack Inspector.
+No data is transmitted to external servers: the only requests the plugin makes go to your own site (a few public pages, `robots.txt`, its sitemaps and the feed, read only to detect what a plugin outputs). Scans run only when an administrator starts them from TSO Plugins → Stack Inspector.
 
 == Screenshots ==
 
@@ -108,20 +109,21 @@ No data is transmitted to external servers: the only requests the plugin makes g
 
 == Changelog ==
 
+= 1.1.3 =
+* Fix: scan results keep same-title posts apart and detect underscore custom fields.
+* Fix: shortcode and block finders and Replace accept full shortcodes and block comments.
+* Fix: Replace renames [tag=value] shortcodes and core blocks such as core/html.
+* Fix: more shortcodes and blocks detected; old core blocks no longer shown as orphans.
+* Fix: TSO Plugins menu and icon; safer page reads; uninstall removes list caches.
+
 = 1.1.2 =
 * Tested up to WordPress 7.2.
+* Improve: More plugins page lists the TSO Blog theme from WordPress.org.
 
 = 1.1.1 =
 * Site index: no popup after rebuilding; the status bar shows it is ready.
 * Fix: custom field search in posts no longer fails or misses matches.
 * Fix: opening a scan from the history no longer fails with a PHP error.
 * Fix: user, term and comment meta searches no longer fail with a database error.
-
-= 1.1.0 =
-* Translations: all texts use gettext; any WordPress language works.
-* Scan settings: post statuses show translated labels.
-* Speed: tabs are cached and preloaded, so switching is faster.
-* Fix: the page no longer jumps to the top while scrolling.
-* Fix: translations no longer mix languages.
 
 See changelog.txt in the plugin folder for older versions.

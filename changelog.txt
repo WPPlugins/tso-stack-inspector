@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 1.1.0 =
+* Translations: all texts use gettext; any WordPress language works.
+* Scan settings: post statuses show translated labels.
+* Speed: tabs are cached and preloaded, so switching is faster.
+* Fix: the page no longer jumps to the top while scrolling.
+* Fix: translations no longer mix languages.
+
 = 1.0.9 =
 * Fix: notices on TSO Plugins appear in the standard WordPress position.
 * Uploads: leftover snapshot, index, history and lock files are cleaned up automatically.
